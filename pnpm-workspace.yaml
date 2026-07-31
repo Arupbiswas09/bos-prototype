@@ -1,0 +1,7 @@
+# pnpm 11 settings live here, not in a "pnpm" key in package.json.
+# Every dependency wanting to run an install script needs an explicit verdict.
+allowBuilds:
+  esbuild: true             # vitest needs its native binary
+  sharp: true               # next/image resizing
+  '@tailwindcss/oxide': true
+  unrs-resolver: true       # eslint module resolution
