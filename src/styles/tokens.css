@@ -1,0 +1,125 @@
+/* Business OS design tokens.
+   The only place colour, space, radius, shadow, type and motion are defined.
+   A raw value in a component is a defect. */
+
+:root {
+  /* Neutrals. Warm grey, not blue grey. Restful under long use. */
+  --c-bg:            #FCFCFB;
+  --c-surface:       #FFFFFF;
+  --c-surface-sunk:  #F6F6F4;
+  --c-border:        #E4E4E0;
+  --c-border-strong: #CFCFC9;
+
+  /* Text. Near black rather than black, easier over a working day. */
+  --c-text:          #16181A;
+  --c-text-2:        #4A4E52;
+  --c-text-3:        #767B80;
+  --c-text-disabled: #A8ACB0;
+
+  /* One accent. Used once per view, for the primary action. */
+  --c-accent:        #0065ED;
+  --c-accent-hover:  #0052C2;
+  --c-accent-sunk:   #EAF1FE;
+  --c-focus:         #0065ED;
+
+  /* States. Muted on purpose. Nothing shouts. */
+  --c-success:       #1F8A54;
+  --c-success-sunk:  #EAF6EE;
+  --c-warning:       #B4690E;
+  --c-warning-sunk:  #FFF8EA;
+  --c-danger:        #B42318;
+  --c-danger-sunk:   #FDECEA;
+  --c-info-sunk:     #EFF4F9;
+
+  /* Type. System stack first so it feels native on every machine. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  --t-display:  1.75rem;  /* 28px, page title, once per screen */
+  --t-title:    1.25rem;  /* 20px, section */
+  --t-body-lg:  1.0625rem;/* 17px, reading text */
+  --t-body:     0.9375rem;/* 15px, default. Never smaller for content */
+  --t-small:    0.8125rem;/* 13px, metadata only */
+
+  --w-regular: 400;
+  --w-medium:  500;
+  --w-semi:    600;
+
+  --lh-tight: 1.25;
+  --lh-body:  1.55;
+
+  --ls-display: -0.02em;  /* large type tightens */
+  --ls-body:     0;
+
+  /* Space. 4px grid, no exceptions. */
+  --s-1:  0.25rem;  /* 4  */
+  --s-2:  0.5rem;   /* 8  */
+  --s-3:  0.75rem;  /* 12 */
+  --s-4:  1rem;     /* 16 */
+  --s-5:  1.25rem;  /* 20 */
+  --s-6:  1.5rem;   /* 24 */
+  --s-8:  2rem;     /* 32 */
+  --s-10: 2.5rem;   /* 40 */
+  --s-12: 3rem;     /* 48 */
+  --s-16: 4rem;     /* 64 */
+
+  /* Radius. Soft, not round. */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-full: 999px;
+
+  /* Elevation. One shadow for floating things. Never stack two. */
+  --e-none: none;
+  --e-1: 0 1px 2px rgba(22, 24, 26, 0.04);
+  --e-2: 0 4px 16px rgba(22, 24, 26, 0.08);
+  --e-3: 0 12px 32px rgba(22, 24, 26, 0.10);
+
+  /* Motion. Explains, never entertains. */
+  --m-fast:  150ms;
+  --m-base:  200ms;
+  --m-slow:  250ms;
+  --m-ease:  cubic-bezier(0.32, 0.72, 0, 1);  /* calm ease out */
+
+  /* Layout */
+  --nav-w: 240px;
+  --content-max: 1280px;
+  --row-h: 48px;
+  --control-h: 40px;
+  --touch-min: 44px;
+}
+
+/* Dark mode keeps the same restraint. Not pure black, so shadows still read. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg:            #131416;
+    --c-surface:       #1A1C1E;
+    --c-surface-sunk:  #212325;
+    --c-border:        #2C2F32;
+    --c-border-strong: #3D4145;
+    --c-text:          #F2F2F0;
+    --c-text-2:        #B8BCC0;
+    --c-text-3:        #8A8F94;
+    --c-text-disabled: #5C6165;
+    --c-accent:        #4D93F5;
+    --c-accent-hover:  #6FA8F7;
+    --c-accent-sunk:   #16243A;
+  }
+}
+
+/* Motion is a courtesy, not a requirement. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus is always visible. Never remove this. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
