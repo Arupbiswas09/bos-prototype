@@ -1,0 +1,5 @@
+import { AssetsPage } from "@/components/pages/business-pages";
+
+export default function Page() {
+  return <AssetsPage />;
+}
