@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useMemo, useState } from 'react';
 import { BookOpen } from 'lucide-react';
@@ -23,9 +23,7 @@ export default function KnowledgePage() {
     return ARTICLES.filter((a) => {
       if (filter !== 'all' && a.status !== filter) return false;
       if (!needle) return true;
-      return (
-        a.title.toLowerCase().includes(needle) || a.topic.toLowerCase().includes(needle)
-      );
+      return a.title.toLowerCase().includes(needle) || a.topic.toLowerCase().includes(needle);
     });
   }, [q, filter]);
 
@@ -52,7 +50,7 @@ export default function KnowledgePage() {
                 key={a.id}
                 className="flex items-center gap-4 border-b border-line-1 px-5 py-4 last:border-b-0"
               >
-                <span className="flex size-10 items-center justify-center rounded-2 bg-accent-tint text-accent">
+                <span className="flex size-10 items-center justify-center rounded-control bg-paper-2 text-ink-3">
                   <BookOpen className="size-4" strokeWidth={1.75} aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1">

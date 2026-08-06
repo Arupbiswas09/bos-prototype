@@ -75,14 +75,12 @@ export function Sheet({
                 <h2 id="sheet-title" className="text-title font-semi text-ink-1">
                   {title}
                 </h2>
-                {description ? (
-                  <p className="mt-1 text-label text-ink-2">{description}</p>
-                ) : null}
+                {description ? <p className="mt-1 text-label text-ink-2">{description}</p> : null}
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="press inline-flex size-8 items-center justify-center rounded-1 text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1"
+                className="press inline-flex size-8 items-center justify-center rounded-control text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1"
                 aria-label="Close sheet"
               >
                 <X className="size-4" strokeWidth={1.75} />
@@ -143,7 +141,7 @@ export function TextInput({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
-      className="h-control-md w-full rounded-1 border border-line-2 bg-paper-0 px-3 text-label text-ink-1 outline-none placeholder:text-ink-4 focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--accent-tint)]"
+      className="h-control-md w-full rounded-control border border-line-2 bg-paper-0 px-3 text-label text-ink-1 outline-none placeholder:text-ink-4 focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--accent-tint)]"
     />
   );
 }
@@ -168,7 +166,7 @@ export function TextArea({
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
       rows={rows}
-      className="w-full resize-y rounded-1 border border-line-2 bg-paper-0 px-3 py-2 text-label text-ink-1 outline-none placeholder:text-ink-4 focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--accent-tint)]"
+      className="w-full resize-y rounded-control border border-line-2 bg-paper-0 px-3 py-2 text-label text-ink-1 outline-none placeholder:text-ink-4 focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--accent-tint)]"
     />
   );
 }
@@ -189,7 +187,7 @@ export function SelectField({
       id={id}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="h-control-md w-full rounded-1 border border-line-2 bg-paper-0 px-3 text-label text-ink-1 outline-none focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--accent-tint)]"
+      className="h-control-md w-full rounded-control border border-line-2 bg-paper-0 px-3 text-label text-ink-1 outline-none focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--accent-tint)]"
     >
       {options.map((o) => (
         <option key={o.id} value={o.id}>

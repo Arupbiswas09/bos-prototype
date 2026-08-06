@@ -16,10 +16,7 @@ import { cn } from '@/lib/cn';
 
 const STAGES: Opportunity['stage'][] = ['Discover', 'Qualify', 'Proposal', 'Negotiate', 'Won'];
 
-const FILTERS = [
-  { id: 'all', label: 'All' },
-  ...STAGES.map((s) => ({ id: s, label: s })),
-];
+const FILTERS = [{ id: 'all', label: 'All' }, ...STAGES.map((s) => ({ id: s, label: s }))];
 
 const COL =
   'grid grid-cols-1 items-center gap-x-4 gap-y-1 px-3 py-2.5 md:grid-cols-[minmax(12rem,1.6fr)_6.5rem_6rem_5.5rem_5rem_7.5rem_1.5rem]';
@@ -101,7 +98,7 @@ export default function OpportunitiesPage() {
             <div
               className={cn(
                 COL,
-                'hidden border-b border-line-1 bg-paper-2 text-micro font-medium text-ink-3 md:grid',
+                'hidden min-h-head border-b border-line-1 bg-paper-2 text-column font-semi uppercase text-ink-3 md:grid',
               )}
             >
               <span>Deal</span>

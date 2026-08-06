@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -13,10 +13,10 @@ import { ENGAGEMENTS, JOBS, OPPORTUNITIES, ORGS, PEOPLE } from '@/lib/mock/crm';
 import { flatNav } from '@/lib/nav';
 
 const groupHeading =
-  '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-micro [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-ink-4';
+  '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-micro [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-ink-4';
 
 const itemClass =
-  'flex cursor-pointer items-center gap-3 rounded-2 px-3 py-2 text-label text-ink-1 outline-none data-[selected=true]:bg-accent-tint data-[selected=true]:text-ink-1';
+  'flex cursor-pointer items-center gap-3 rounded-control px-3 py-2 text-label text-ink-1 outline-none data-[selected=true]:bg-accent-tint data-[selected=true]:text-ink-1';
 
 /** ⌘K — navigate pages and records with enter motion. */
 export function CommandPalette() {
@@ -65,7 +65,7 @@ export function CommandPalette() {
   return (
     <AnimatePresence>
       {open ? (
-        <div className="fixed inset-0 z-palette flex items-start justify-center px-4 pt-16 sm:pt-24">
+        <div className="fixed inset-0 z-palette flex items-start justify-center px-4 pt-16 sm:pt-20">
           <motion.button
             type="button"
             className="absolute inset-0 bg-paper-scrim"
@@ -85,7 +85,7 @@ export function CommandPalette() {
           >
             <Command
               className={cn(
-                'overflow-hidden rounded-3 border border-line-1 bg-paper-0 shadow-3',
+                'overflow-hidden rounded-surface border border-line-1 bg-paper-0 shadow-3',
               )}
               label="Global search"
             >
@@ -195,7 +195,7 @@ export function CommandPalette() {
                 </span>
                 <Link
                   href="/organizations"
-                  className="font-medium text-accent hover-only:underline"
+                  className="font-medium text-action hover-only:underline"
                   onClick={() => setOpen(false)}
                 >
                   Browse

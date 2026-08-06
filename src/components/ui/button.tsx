@@ -21,8 +21,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           'press inline-flex items-center justify-center gap-1.5 font-medium',
           'disabled:pointer-events-none disabled:opacity-40',
           'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-          size === 'md' && 'h-control-md rounded-2 px-3.5 text-label',
-          size === 'sm' && 'h-control-sm rounded-2 px-3 text-micro',
+          size === 'md' && 'h-control-md rounded-control px-3.5 text-label',
+          size === 'sm' && 'h-control-sm rounded-control px-3 text-micro',
           variant === 'primary' && 'bg-action text-ink-inverse hover-only:bg-action-hover',
           variant === 'secondary' &&
             'bg-paper-0 text-ink-1 ring-1 ring-inset ring-line-2 hover-only:bg-paper-2',

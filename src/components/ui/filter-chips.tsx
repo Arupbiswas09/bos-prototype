@@ -23,7 +23,7 @@ export function FilterChips({
             aria-selected={active}
             onClick={() => onChange(o.id)}
             className={cn(
-              'press h-control-sm rounded-1 px-2.5 text-micro font-medium',
+              'press h-control-sm rounded-chip px-2.5 text-micro font-medium',
               active
                 ? 'bg-action-tint text-action ring-1 ring-inset ring-action-line'
                 : 'text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1',

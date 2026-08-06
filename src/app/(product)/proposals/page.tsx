@@ -16,10 +16,7 @@ import { cn } from '@/lib/cn';
 
 const STAGES: Proposal['status'][] = ['Draft', 'In review', 'Sent', 'Accepted', 'Declined'];
 
-const FILTERS = [
-  { id: 'all', label: 'All' },
-  ...STAGES.map((s) => ({ id: s, label: s })),
-];
+const FILTERS = [{ id: 'all', label: 'All' }, ...STAGES.map((s) => ({ id: s, label: s }))];
 
 export default function ProposalsPage() {
   const [q, setQ] = useState('');

@@ -79,9 +79,7 @@ export default function ReportsPage() {
       <div className="mb-4 grid gap-3 lg:grid-cols-5">
         <FadeIn delay={2} as="section" className="space-y-3 lg:col-span-3">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-micro font-medium text-ink-3">
-              Pipeline by stage
-            </h2>
+            <h2 className="text-micro font-medium text-ink-3">Pipeline by stage</h2>
             <p className="text-micro text-ink-4">Open deals</p>
           </div>
           <div className="panel px-3 py-3">

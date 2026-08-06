@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { useState } from 'react';
@@ -103,10 +103,8 @@ export default function SettingsPage() {
               type="button"
               onClick={() => setActive(s.id)}
               className={cn(
-                'press shrink-0 rounded-1 px-3 py-2 text-left text-label font-medium',
-                active === s.id
-                  ? 'bg-accent-tint text-ink-1'
-                  : 'text-ink-2 hover-only:bg-paper-2',
+                'press shrink-0 rounded-chip px-3 py-2 text-left text-label font-medium',
+                active === s.id ? 'bg-accent-tint text-ink-1' : 'text-ink-2 hover-only:bg-paper-2',
               )}
             >
               {s.label}
@@ -123,14 +121,17 @@ export default function SettingsPage() {
           <div className="px-5 py-5">
             {active === 'roles' ? (
               <div className="space-y-4">
-                <ul className="divide-y divide-line-1 rounded-2 border border-line-1">
+                <ul className="divide-y divide-line-1 rounded-control border border-line-1">
                   {[
                     { role: 'Leadership', access: 'All tenants · Cross-team visibility' },
                     { role: 'Sales', access: 'CRM records · Own + team opportunities' },
                     { role: 'Recruiter', access: 'Talent · No client finance' },
                     { role: 'External client', access: 'Portal only · Own org records' },
                   ].map((r) => (
-                    <li key={r.role} className="flex flex-col gap-1 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+                    <li
+                      key={r.role}
+                      className="flex flex-col gap-1 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+                    >
                       <span className="text-label font-medium text-ink-1">{r.role}</span>
                       <span className="text-micro text-ink-3">{r.access}</span>
                     </li>
@@ -149,7 +150,7 @@ export default function SettingsPage() {
             ) : null}
 
             {active === 'permissions' ? (
-              <ul className="divide-y divide-line-1 rounded-2 border border-line-1 text-label">
+              <ul className="divide-y divide-line-1 rounded-control border border-line-1 text-label">
                 {[
                   ['View organizations', 'All internal roles'],
                   ['Edit opportunities', 'Sales, Leadership, Admin'],
@@ -157,7 +158,10 @@ export default function SettingsPage() {
                   ['Export personal data', 'Admin only'],
                   ['Manage external access', 'Admin'],
                 ].map(([action, who]) => (
-                  <li key={action} className="flex flex-col gap-0.5 px-3 py-2.5 sm:flex-row sm:justify-between">
+                  <li
+                    key={action}
+                    className="flex flex-col gap-0.5 px-3 py-2.5 sm:flex-row sm:justify-between"
+                  >
                     <span className="font-medium text-ink-1">{action}</span>
                     <span className="text-micro text-ink-3">{who}</span>
                   </li>
@@ -175,10 +179,13 @@ export default function SettingsPage() {
                     placeholder="name@atcon.com"
                   />
                 </Field>
-                <ul className="divide-y divide-line-1 rounded-2 border border-line-1">
+                <ul className="divide-y divide-line-1 rounded-control border border-line-1">
                   {['A. de Vries · Leadership', 'R. Bakker · Recruiter', 'M. Jensen · Sales'].map(
                     (u) => (
-                      <li key={u} className="flex items-center justify-between px-3 py-2.5 text-label">
+                      <li
+                        key={u}
+                        className="flex items-center justify-between px-3 py-2.5 text-label"
+                      >
                         <span className="text-ink-1">{u}</span>
                         <span className="text-micro text-ink-3">Active</span>
                       </li>
@@ -193,7 +200,7 @@ export default function SettingsPage() {
                 {caps.map((c) => (
                   <li
                     key={c.id}
-                    className="flex items-center justify-between rounded-2 border border-line-1 px-3 py-2.5"
+                    className="flex items-center justify-between rounded-control border border-line-1 px-3 py-2.5"
                   >
                     <span className="text-label font-medium text-ink-1">{c.label}</span>
                     <button
@@ -212,7 +219,7 @@ export default function SettingsPage() {
                     >
                       <span
                         className={cn(
-                          'absolute top-0.5 size-4 rounded-full bg-paper-0 shadow-1 transition-transform duration-1',
+                          'absolute top-0.5 size-4 rounded-full bg-paper-0 transition-transform duration-1',
                           c.on ? 'left-4' : 'left-0.5',
                         )}
                       />
@@ -243,7 +250,7 @@ export default function SettingsPage() {
             ) : null}
 
             {active === 'audit' ? (
-              <ul className="divide-y divide-line-1 rounded-2 border border-line-1 text-label">
+              <ul className="divide-y divide-line-1 rounded-control border border-line-1 text-label">
                 {[
                   'Today 11:02 · A. de Vries viewed Nord Logistics',
                   'Today 10:40 · Approval completed · Rate card',
@@ -258,31 +265,34 @@ export default function SettingsPage() {
 
             {active === 'identity' ? (
               <div className="space-y-4">
-                <div className="rounded-2 border border-line-1 px-3 py-3">
+                <div className="rounded-control border border-line-1 px-3 py-3">
                   <p className="text-label font-semi text-ink-1">Staff — Microsoft Entra ID</p>
                   <p className="mt-1 text-micro text-ink-3">
                     SSO for internal users. Tenant: atcon.eu (preview).
                   </p>
-                  <Link href="/sign-in" className="mt-2 inline-block text-micro font-medium text-accent">
+                  <Link
+                    href="/sign-in"
+                    className="mt-2 inline-block text-micro font-medium text-action"
+                  >
                     Open sign-in flow →
                   </Link>
                 </div>
-                <div className="rounded-2 border border-line-1 px-3 py-3">
+                <div className="rounded-control border border-line-1 px-3 py-3">
                   <p className="text-label font-semi text-ink-1">External — magic code</p>
                   <p className="mt-1 text-micro text-ink-3">
                     Client, candidate, partner, vendor portals use email OTP.
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    <Link href="/portal/client" className="text-micro font-medium text-accent">
+                    <Link href="/portal/client" className="text-micro font-medium text-action">
                       Client
                     </Link>
-                    <Link href="/portal/candidate" className="text-micro font-medium text-accent">
+                    <Link href="/portal/candidate" className="text-micro font-medium text-action">
                       Candidate
                     </Link>
-                    <Link href="/portal/partner" className="text-micro font-medium text-accent">
+                    <Link href="/portal/partner" className="text-micro font-medium text-action">
                       Partner
                     </Link>
-                    <Link href="/portal/vendor" className="text-micro font-medium text-accent">
+                    <Link href="/portal/vendor" className="text-micro font-medium text-action">
                       Vendor
                     </Link>
                   </div>
@@ -290,7 +300,15 @@ export default function SettingsPage() {
               </div>
             ) : null}
 
-            {!['users', 'roles', 'permissions', 'capabilities', 'branding', 'audit', 'identity'].includes(active) ? (
+            {![
+              'users',
+              'roles',
+              'permissions',
+              'capabilities',
+              'branding',
+              'audit',
+              'identity',
+            ].includes(active) ? (
               <p className="text-body text-ink-2">
                 Configuration fields for this section appear here in the connected product. Preview
                 shows the workbook shape only.
@@ -349,7 +367,7 @@ export default function SettingsPage() {
           />
         </Field>
         <Field id="ext-users" label="Portal users" hint="Magic-code invitees for this org only.">
-          <ul className="divide-y divide-line-1 rounded-2 border border-line-1 text-label">
+          <ul className="divide-y divide-line-1 rounded-control border border-line-1 text-label">
             {['c.nielsen@helix.soft · Contact', 'reviewer@helix.soft · Reviewer'].map((u) => (
               <li key={u} className="px-3 py-2 text-ink-2">
                 {u}

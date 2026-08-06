@@ -18,7 +18,7 @@ export default function CandidatePortalPage() {
     <div>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-micro font-medium uppercase tracking-wide text-ink-4">
+          <p className="text-micro font-medium text-ink-4">
             Candidate portal
           </p>
           <h1 className="mt-1 text-title font-semi text-ink-1">Sofia Lind</h1>
@@ -32,7 +32,7 @@ export default function CandidatePortalPage() {
         </div>
       </div>
 
-      <div className="mb-4 rounded-2 bg-accent-tint px-4 py-3 text-label text-ink-2 ring-1 ring-inset ring-accent-line">
+      <div className="mb-4 rounded-control bg-accent-tint px-4 py-3 text-label text-ink-2 ring-1 ring-inset ring-accent-line">
         <span className="font-medium text-ink-1">No AI ranking or scores</span> are shown here —
         workbook / EU AI Act.
       </div>

@@ -74,7 +74,7 @@ export default function RequestsPage() {
           <div
             className={cn(
               COL,
-              'hidden border-b border-line-1 bg-paper-2 text-micro font-medium text-ink-3 sm:grid',
+              'hidden min-h-head border-b border-line-1 bg-paper-2 text-column font-semi uppercase text-ink-3 sm:grid',
             )}
           >
             <span>Request</span>
@@ -86,10 +86,7 @@ export default function RequestsPage() {
           <ul>
             {rows.map((r) => (
               <li key={r.id} className="border-b border-line-1 last:border-b-0">
-                <Link
-                  href={`/requests/${r.id}`}
-                  className={cn(COL, 'press group/row row-hover')}
-                >
+                <Link href={`/requests/${r.id}`} className={cn(COL, 'press group/row row-hover')}>
                   <p className="truncate text-label font-medium text-ink-1">{r.title}</p>
                   <p className="truncate text-label text-ink-2">{r.orgName}</p>
                   <p className="truncate text-micro text-ink-3">{r.source}</p>

@@ -30,14 +30,14 @@ export function ConversationView({
   return (
     <div className="panel flex min-h-[22rem] flex-col overflow-hidden">
       <div className="border-b border-line-1 bg-paper-2/50 px-3 py-2">
-        <p className="text-micro font-medium uppercase tracking-wide text-ink-4">Conversation</p>
+        <p className="text-micro font-medium text-ink-4">Conversation</p>
       </div>
       <ul className="flex-1 space-y-3 overflow-y-auto px-3 py-3">
         {messages.map((m) => (
           <li
             key={m.id}
             className={cn(
-              'rounded-2 px-3 py-2',
+              'rounded-control px-3 py-2',
               m.kind === 'assistant'
                 ? 'bg-accent-tint ring-1 ring-inset ring-accent-line'
                 : m.kind === 'system'
@@ -83,7 +83,7 @@ export function ConversationView({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder={placeholder}
-          className="h-control-sm min-w-0 flex-1 rounded-1 bg-paper-2 px-2.5 text-label text-ink-1 outline-none ring-1 ring-inset ring-line-1 focus:ring-accent"
+          className="h-control-sm min-w-0 flex-1 rounded-chip bg-paper-2 px-2.5 text-label text-ink-1 outline-none ring-1 ring-inset ring-line-1 focus:ring-accent"
         />
         <Button type="submit" size="sm" disabled={!draft.trim()}>
           <Send className="size-3.5" strokeWidth={2} aria-hidden />

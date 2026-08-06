@@ -1,4 +1,4 @@
-import { cn } from '@/lib/cn';
+﻿import { cn } from '@/lib/cn';
 
 /** Status with soft tint — colour earns its place. */
 const TONE: Record<string, string> = {
@@ -33,7 +33,13 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-1 px-1.5 py-0.5 text-micro font-medium ring-1 ring-inset',
+        // `justify-self-start` matters when the badge is a direct grid child:
+        // a grid item stretches to its track by default, and `inline-flex`
+        // does not opt out — which is why these rendered as full-width slabs
+        // in the work table but hugged their text everywhere they happened to
+        // sit inside a wrapper div. Ignored in flex contexts, so it is safe
+        // as a base class.
+        'inline-flex shrink-0 items-center gap-1.5 justify-self-start whitespace-nowrap rounded-chip px-1.5 py-0.5 text-micro font-medium ring-1 ring-inset',
         TONE[tone],
         className,
       )}

@@ -47,12 +47,6 @@ export function FadeIn({ children, className, delay = 0, as = 'div' }: FadeInPro
   );
 }
 
-export function Stagger({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function Stagger({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn('flex flex-col', className)}>{children}</div>;
 }

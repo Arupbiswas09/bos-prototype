@@ -23,9 +23,7 @@ export default function MarketingPage() {
     return CAMPAIGNS.filter((c) => {
       if (filter !== 'all' && c.status !== filter) return false;
       if (!needle) return true;
-      return (
-        c.name.toLowerCase().includes(needle) || c.channel.toLowerCase().includes(needle)
-      );
+      return c.name.toLowerCase().includes(needle) || c.channel.toLowerCase().includes(needle);
     });
   }, [q, filter]);
 

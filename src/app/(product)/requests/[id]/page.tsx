@@ -49,7 +49,7 @@ export default async function RequestDetailPage({
             {
               label: 'Organization',
               value: orgId ? (
-                <Link href={`/organizations/${orgId}`} className="text-accent">
+                <Link href={`/organizations/${orgId}`} className="text-action">
                   {req.orgName}
                 </Link>
               ) : (

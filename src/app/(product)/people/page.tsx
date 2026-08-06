@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useMemo, useState } from 'react';
 
@@ -110,21 +110,22 @@ export default function PeoplePage() {
         sortValue={sort}
         onSort={setSort}
         countLabel={`${visible.length} people`}
+        views={
+          <SavedViewsBar
+            views={SAVED_VIEWS}
+            value={savedView}
+            onChange={setSavedView}
+            onExport={() => {
+              downloadCsv('people.csv', [
+                ['Name', 'Role', 'Org', 'Kind', 'Email', 'Status'],
+                ...visible.map((p) => [p.name, p.role, p.orgName, p.kind, p.email, p.status]),
+              ]);
+              flash('Exported CSV');
+            }}
+            onImport={() => flash('Import queued (preview)')}
+          />
+        }
       >
-        <SavedViewsBar
-          views={SAVED_VIEWS}
-          value={savedView}
-          onChange={setSavedView}
-          onExport={() => {
-            downloadCsv('people.csv', [
-              ['Name', 'Role', 'Org', 'Kind', 'Email', 'Status'],
-              ...visible.map((p) => [p.name, p.role, p.orgName, p.kind, p.email, p.status]),
-            ]);
-            flash('Exported CSV');
-          }}
-          onImport={() => flash('Import queued (preview)')}
-        />
-
         <BulkActionBar
           count={selected.size}
           onClear={() => setSelected(new Set())}
@@ -188,7 +189,7 @@ export default function PeoplePage() {
               header: 'Organization',
               cell: (p) => (
                 <span
-                  className="truncate text-label text-accent"
+                  className="truncate text-label text-action"
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();

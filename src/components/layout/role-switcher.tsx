@@ -31,7 +31,7 @@ export function RoleSwitcher({ compact = false }: { compact?: boolean }) {
         value={role}
         onChange={(e) => setRole(e.target.value as Role)}
         className={cn(
-          'h-control-sm w-full rounded-2 bg-paper-1 px-2 text-label text-ink-1',
+          'h-control-sm w-full rounded-control bg-paper-1 px-2 text-label text-ink-1',
           'shadow-[0_0_0_1px_var(--line-2)] outline-none',
           'focus-visible:shadow-[0_0_0_2px_var(--accent)]',
           !compact && 'w-auto',

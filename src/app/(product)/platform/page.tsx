@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useMemo, useState } from 'react';
 
@@ -20,8 +20,22 @@ type Tenant = {
 
 const SEED: Tenant[] = [
   { id: 't1', name: 'ATCON', slug: 'atcon', status: 'Active', seats: 48, plan: 'Platform' },
-  { id: 't2', name: 'Demo Partner Co', slug: 'demo-partner', status: 'Active', seats: 12, plan: 'Standard' },
-  { id: 't3', name: 'Sandbox East', slug: 'sandbox-east', status: 'Paused', seats: 5, plan: 'Trial' },
+  {
+    id: 't2',
+    name: 'Demo Partner Co',
+    slug: 'demo-partner',
+    status: 'Active',
+    seats: 12,
+    plan: 'Standard',
+  },
+  {
+    id: 't3',
+    name: 'Sandbox East',
+    slug: 'sandbox-east',
+    status: 'Paused',
+    seats: 5,
+    plan: 'Trial',
+  },
 ];
 
 const COL =
@@ -122,7 +136,7 @@ export default function PlatformPage() {
               cell: (t) => (
                 <button
                   type="button"
-                  className="text-micro font-medium text-accent hover-only:underline"
+                  className="text-micro font-medium text-action hover-only:underline"
                   onClick={(e) => {
                     e.preventDefault();
                     flash(

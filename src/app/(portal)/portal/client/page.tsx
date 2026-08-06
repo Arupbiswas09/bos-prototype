@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { CheckSquare, FileText, MessageCircle, Upload } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -25,7 +25,7 @@ export default function ClientPortalPage() {
     <div>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-micro font-medium uppercase tracking-wide text-ink-4">Client portal</p>
+          <p className="text-micro font-medium text-ink-4">Client portal</p>
           <h1 className="mt-1 text-title font-semi text-ink-1">Helix Soft</h1>
           <p className="mt-1 text-label text-ink-2">
             Your shared requests, projects, approvals, and documents only.
@@ -86,9 +86,7 @@ export default function ClientPortalPage() {
                 <p className="truncate text-label font-medium text-ink-1">{d.name}</p>
                 <div className="flex shrink-0 items-center gap-2">
                   <StatusBadge tone={statusTone(d.status)}>{d.status}</StatusBadge>
-                  {d.status === 'Review' ? (
-                    <Button size="sm">Approve</Button>
-                  ) : null}
+                  {d.status === 'Review' ? <Button size="sm">Approve</Button> : null}
                 </div>
               </li>
             ))}
@@ -101,10 +99,7 @@ export default function ClientPortalPage() {
           </header>
           <ul>
             {MEETINGS.map((m) => (
-              <li
-                key={m.title}
-                className="border-b border-line-1 px-3 py-2.5 last:border-b-0"
-              >
+              <li key={m.title} className="border-b border-line-1 px-3 py-2.5 last:border-b-0">
                 <p className="text-label font-medium text-ink-1">{m.title}</p>
                 <p className="text-micro text-ink-3">{m.when}</p>
               </li>
@@ -132,7 +127,7 @@ export default function ClientPortalPage() {
           </div>
           <p className="mt-4 text-micro text-ink-4">
             Staff view:{' '}
-            <Link href="/organizations/helix" className="text-accent">
+            <Link href="/organizations/helix" className="text-action">
               Helix Soft
             </Link>
           </p>

@@ -35,16 +35,14 @@ export function PulseStrip({
         return (
           <div key={m.label} className="min-w-[6rem]">
             <p className="text-micro font-medium text-ink-3">{m.label}</p>
-            <p className="nums mt-1 font-display text-display font-semi tracking-tight text-ink-1">
-              {m.value}
-            </p>
+            <p className="nums mt-1 text-display font-semi tracking-tight text-ink-1">{m.value}</p>
             {m.hint || m.delta ? (
               <p className="mt-1 flex flex-wrap items-center gap-1.5 text-micro text-ink-4">
                 {m.hint ? <span>{m.hint}</span> : null}
                 {m.delta ? (
                   <span
                     className={cn(
-                      'nums inline-flex rounded-1 px-1.5 py-0.5 font-medium',
+                      'nums inline-flex rounded-chip px-1.5 py-0.5 font-medium',
                       up && 'bg-moss-tint text-moss',
                       down && 'bg-brick-tint text-brick',
                       !up && !down && 'bg-paper-2 text-ink-3',
@@ -63,13 +61,7 @@ export function PulseStrip({
 }
 
 /** Dense stage funnel — teal→sea ramp. */
-export function StageFunnel({
-  data,
-  className,
-}: {
-  data: ChartDatum[];
-  className?: string;
-}) {
+export function StageFunnel({ data, className }: { data: ChartDatum[]; className?: string }) {
   const total = Math.max(
     data.reduce((s, d) => s + d.value, 0),
     1,
@@ -78,7 +70,7 @@ export function StageFunnel({
 
   return (
     <div className={cn('space-y-4', className)}>
-      <div className="flex h-3 overflow-hidden rounded-full bg-paper-2 ring-1 ring-inset ring-line-1">
+      <div className="flex h-3 overflow-hidden rounded-control bg-paper-2 ring-1 ring-inset ring-line-1">
         {data.map((d, i) => (
           <div
             key={d.label}
@@ -87,7 +79,7 @@ export function StageFunnel({
               width: `${(d.value / total) * 100}%`,
               backgroundColor: colors[i % colors.length],
             }}
-            className="h-full first:rounded-l-full last:rounded-r-full"
+            className="h-full first:rounded-l-control last:rounded-r-control"
           />
         ))}
       </div>
@@ -130,7 +122,7 @@ export function Sparkline({
       const y = h - ((v - min) / range) * (h - 4) - 2;
       return `${x},${y}`;
     })
-    .join(' ');
+    .join('');
   const stroke =
     tone === 'sea'
       ? 'var(--sea)'
@@ -164,13 +156,7 @@ export function Sparkline({
 }
 
 /** Horizontal bar rows for reports. */
-export function BarRows({
-  data,
-  className,
-}: {
-  data: ChartDatum[];
-  className?: string;
-}) {
+export function BarRows({ data, className }: { data: ChartDatum[]; className?: string }) {
   const max = Math.max(...data.map((d) => d.value), 1);
   return (
     <ul className={cn('space-y-3', className)}>
@@ -180,9 +166,9 @@ export function BarRows({
             <span className="text-ink-2">{d.label}</span>
             <span className="nums font-medium text-ink-1">{d.display ?? d.value}</span>
           </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-paper-2">
+          <div className="h-1.5 overflow-hidden rounded-control bg-paper-2">
             <div
-              className="h-full rounded-full bg-action"
+              className="h-full rounded-control bg-action"
               style={{ width: `${(d.value / max) * 100}%` }}
             />
           </div>
@@ -192,13 +178,7 @@ export function BarRows({
   );
 }
 
-export function HorizontalBars({
-  data,
-  className,
-}: {
-  data: ChartDatum[];
-  className?: string;
-}) {
+export function HorizontalBars({ data, className }: { data: ChartDatum[]; className?: string }) {
   return <BarRows data={data} className={className} />;
 }
 
@@ -216,8 +196,12 @@ export function ColumnChart({
   const fills = ['var(--action)', 'var(--sea)', 'var(--accent)', 'var(--copper)', 'var(--moss)'];
 
   return (
-    <div className={cn('rounded-3 bg-paper-0 p-5 shadow-1 ring-1 ring-line-1', className)}>
-      <div className="flex h-48 items-end gap-3 sm:gap-4">
+    <div className={cn('panel p-5', className)}>
+      {/* `h-48` / `h-36` silently generated nothing — the config replaces the
+          spacing scale, so an off-scale height is not an error, it is just
+          absent. The track now uses the chart token and the column sizes to
+          its content. */}
+      <div className="flex items-end gap-3 sm:gap-4">
         {data.map((d, i) => {
           const heightPct = Math.max((d.value / max) * 100, 6);
           return (
@@ -226,9 +210,9 @@ export function ColumnChart({
                 {d.display ?? d.value}
                 {unit}
               </p>
-              <div className="relative flex h-36 w-full items-end justify-center rounded-2 bg-paper-2">
+              <div className="relative flex h-chart w-full items-end justify-center rounded-control bg-paper-2">
                 <motion.div
-                  className="w-[55%] max-w-10 rounded-t-1"
+                  className="w-[55%] max-w-10 rounded-t-chip"
                   style={{ backgroundColor: fills[i % fills.length], height: `${heightPct}%` }}
                   initial={reduce ? false : { height: 0 }}
                   animate={{ height: `${heightPct}%` }}
@@ -261,25 +245,15 @@ export function KpiCard({
   trend?: number[];
   className?: string;
 }) {
-  const tint =
-    tone === 'sea'
-      ? 'bg-sea-tint ring-sea-line'
-      : tone === 'moss'
-        ? 'bg-moss-tint ring-moss-line'
-        : tone === 'copper'
-          ? 'bg-copper-tint ring-copper-line'
-          : tone === 'slate'
-            ? 'bg-slate-tint ring-slate-line'
-            : 'bg-action-tint ring-action-line';
   const sparkTone =
     tone === 'sea' ? 'sea' : tone === 'moss' ? 'moss' : tone === 'copper' ? 'copper' : 'action';
 
   return (
-    <div className={cn('rounded-3 p-4 ring-1', tint, className)}>
+    <div className={cn('panel p-4', className)}>
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-micro font-medium text-ink-3">{label}</p>
-          <p className="nums mt-1 font-display text-title font-semi text-ink-1">{value}</p>
+          <p className="nums mt-1 text-display font-semi tracking-tight text-ink-1">{value}</p>
           {(hint || delta) && (
             <p className="mt-1 text-micro text-ink-3">
               {hint}
@@ -293,4 +267,3 @@ export function KpiCard({
     </div>
   );
 }
-

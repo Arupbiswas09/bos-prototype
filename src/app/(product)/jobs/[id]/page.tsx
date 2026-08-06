@@ -58,7 +58,7 @@ export default async function JobDetailPage({
             {
               label: 'Organization',
               value: orgId ? (
-                <Link href={`/organizations/${orgId}`} className="text-accent">
+                <Link href={`/organizations/${orgId}`} className="text-action">
                   {job.orgName}
                 </Link>
               ) : (
@@ -78,7 +78,7 @@ export default async function JobDetailPage({
     >
       {tab === 'overview' ? (
         <div className="space-y-8">
-          <section className="rounded-3 bg-accent-tint px-5 py-4 text-label text-ink-2 [box-shadow:0_0_0_1px_var(--accent-line)]">
+          <section className="rounded-surface bg-accent-tint px-5 py-4 text-label text-ink-2 [box-shadow:0_0_0_1px_var(--accent-line)]">
             <span className="font-medium text-ink-1">No AI ranking.</span> Use checklists and
             evidence — a person decides (workbook / EU AI Act).
           </section>

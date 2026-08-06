@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/ui/avatar';
+﻿import { Avatar } from '@/components/ui/avatar';
 import { cn } from '@/lib/cn';
 
 /** Quiet micro tags — multi-hue, not all blue. */
@@ -20,7 +20,7 @@ export function TagChip({
   return (
     <span
       className={cn(
-        'inline-flex max-w-[8rem] shrink-0 truncate rounded-1 px-1.5 py-0.5 text-micro font-medium ring-1 ring-inset',
+        'inline-flex max-w-[8rem] shrink-0 truncate rounded-chip px-1.5 py-0.5 text-micro font-medium ring-1 ring-inset',
         tones[tone],
       )}
     >

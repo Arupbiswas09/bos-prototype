@@ -219,13 +219,7 @@ function PeopleList({
   );
 }
 
-function PipelineList({
-  opps,
-  limit,
-}: {
-  opps: typeof OPPORTUNITIES;
-  limit?: number;
-}) {
+function PipelineList({ opps, limit }: { opps: typeof OPPORTUNITIES; limit?: number }) {
   const rows = limit ? opps.slice(0, limit) : opps;
   return (
     <section>

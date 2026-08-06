@@ -16,10 +16,7 @@ import { cn } from '@/lib/cn';
 
 const STAGES: Application['stage'][] = ['New', 'Screen', 'Interview', 'Offer', 'Hired'];
 
-const FILTERS = [
-  { id: 'all', label: 'All' },
-  ...STAGES.map((s) => ({ id: s, label: s })),
-];
+const FILTERS = [{ id: 'all', label: 'All' }, ...STAGES.map((s) => ({ id: s, label: s }))];
 
 const COL =
   'grid grid-cols-1 items-center gap-x-4 gap-y-1 px-4 py-2.5 md:grid-cols-[minmax(10rem,1.2fr)_minmax(10rem,1.2fr)_minmax(8rem,1fr)_6rem_7rem]';
@@ -86,7 +83,7 @@ export default function ApplicationsPage() {
             <div
               className={cn(
                 COL,
-                'hidden border-b border-line-1 bg-paper-2/80 text-micro font-medium text-ink-3 md:grid',
+                'hidden min-h-head border-b border-line-1 bg-paper-2 text-column font-semi uppercase text-ink-3 md:grid',
               )}
             >
               <span>Candidate</span>
@@ -148,7 +145,12 @@ export default function ApplicationsPage() {
         }
       >
         <Field id="app-cand" label="Candidate">
-          <TextInput id="app-cand" value={candidate} onChange={setCandidate} placeholder="Jonas Berg" />
+          <TextInput
+            id="app-cand"
+            value={candidate}
+            onChange={setCandidate}
+            placeholder="Jonas Berg"
+          />
         </Field>
         <Field id="app-job" label="Job">
           <SelectField

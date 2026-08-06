@@ -37,17 +37,17 @@ export default function ApprovalsPage() {
       <FadeIn delay={1} className="mb-6 flex flex-wrap gap-8 border-b border-line-1 pb-5">
         <div>
           <p className="text-micro font-medium text-ink-3">Pending</p>
-          <p className="nums mt-0.5 font-display text-display font-semi text-ink-1">{items.length}</p>
+          <p className="nums mt-0.5 text-display font-semi text-ink-1">{items.length}</p>
         </div>
         <div>
           <p className="text-micro font-medium text-ink-3">Due today</p>
-          <p className="nums mt-0.5 font-display text-display font-semi text-copper">
+          <p className="nums mt-0.5 text-display font-semi text-ink-1">
             {items.filter((a) => a.due === 'Today').length}
           </p>
         </div>
         <div>
           <p className="text-micro font-medium text-ink-3">Types</p>
-          <p className="nums mt-0.5 font-display text-display font-semi text-action">
+          <p className="nums mt-0.5 text-display font-semi text-ink-1">
             {new Set(items.map((a) => a.type)).size}
           </p>
         </div>
@@ -60,19 +60,15 @@ export default function ApprovalsPage() {
             body="Nothing waiting for your decision. New approvals will land here."
           />
         ) : (
-          <ul className="overflow-hidden rounded-3 bg-action-tint/40 ring-1 ring-action-line">
-            {items.map((a, i) => (
-              <li
-                key={a.id}
-                className={cn(
-                  'border-b border-action-line/40 last:border-b-0',
-                  i === 0 && 'bg-paper-0/70',
-                )}
-              >
+          /* Decision rule, matching the dashboard's "Needs a decision" surface
+             — same meaning, so the same treatment. */
+          <ul className="panel overflow-hidden">
+            {items.map((a) => (
+              <li key={a.id} className="decision-rule border-b border-line-1 last:border-b-0">
                 <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-1 bg-action/10 px-1.5 py-0.5 text-micro font-medium text-action">
+                      <span className="rounded-chip bg-paper-2 px-1.5 py-0.5 text-micro font-medium text-ink-2">
                         {a.type}
                       </span>
                       <span

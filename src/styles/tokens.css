@@ -1,10 +1,15 @@
 /* ============================================================================
    Business OS — North Sea Ops
    ----------------------------------------------------------------------------
-   ATCON consulting delivery work OS.
+   ATCON consulting delivery work OS.  Full spec: docs/DESIGN.md
+
    Cool paper · navy ink · teal action (never pure black CTAs).
-   Display serif on page titles only. Colour earns its keep on decisions,
-   active nav, and status — not decoration.
+
+   Three rules this file exists to enforce:
+     1. Teal means actionable. If it cannot be clicked, it is ink.
+     2. Depth is a hairline and a surface change. Shadow is only for things
+        that genuinely float off the page (menus, dialogs, palette).
+     3. One radius per role. A card and the table inside it never disagree.
    ========================================================================= */
 
 :root {
@@ -89,10 +94,18 @@
   --s-16: 4rem;
   --s-20: 5rem;
 
+  /* The whole vertical rhythm. A page needing a third value has a structure
+     problem, not a spacing problem. */
+  --block-gap: 1.5rem;
+  --section-gap: 2.5rem;
+
   --rail-w: 15rem;
   --topbar-h: 3.25rem;
-  --row-h: 2.5rem;
+  --row-h: 2.75rem;
+  --head-h: 2.25rem;
   --panel-w: 22rem;
+  --menu-w: 13rem;
+  --menu-w-sm: 10rem;
   --control-sm: 1.875rem;
   --control-md: 2.25rem;
   --control-lg: 2.5rem;
@@ -101,15 +114,23 @@
   --chart-h: 8.5rem;
   --blur-veil: 10px;
 
-  --r-1: 0.25rem;
-  --r-2: 0.5rem;
-  --r-3: 0.625rem;
-  --r-4: 0.875rem;
+  /* One radius per ROLE — not a size ramp to pick from by eye.
+     chip 2 · control 6 · surface 8 · hero 12. Mixing 8 and 10 on adjacent
+     surfaces is what made the prototype read unfinished. */
+  --r-1: 0.125rem;
+  --r-2: 0.375rem;
+  --r-3: 0.5rem;
+  --r-4: 0.75rem;
   --r-full: 9999px;
 
-  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+  /* Levels 3 and 4 only. There is deliberately no --shadow-1: an in-page
+     panel is a hairline, and offering a subtle shadow token guarantees one
+     ends up next to a panel that does not have it. */
   --shadow-2: 0 6px 20px rgba(15, 23, 42, 0.08);
   --shadow-3: 0 16px 40px rgba(15, 23, 42, 0.12);
+
+  /* The signature device — see docs/DESIGN.md § The decision rule. */
+  --rule-w: 2px;
 
   --font-sans: var(--font-ui), -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
@@ -136,6 +157,9 @@
   --ls-body: 0;
   --ls-label: 0.01em;
   --ls-micro: 0.02em;
+  /* The only uppercase in the product: a column head is taxonomy, not
+     content. Needs the extra tracking to stay readable at 12px caps. */
+  --ls-column: 0.05em;
 
   --weight-regular: 400;
   --weight-medium: 500;

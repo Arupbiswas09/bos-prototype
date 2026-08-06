@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 
 import { BrandMark } from '@/components/brand/brand-mark';
 
@@ -20,7 +20,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
           <Link href="/portal" className="flex items-center gap-2.5">
             <BrandMark size="sm" />
             <span className="text-label font-semi text-ink-1">Business OS</span>
-            <span className="rounded-1 bg-paper-2 px-1.5 py-0.5 text-micro font-medium text-ink-3">
+            <span className="rounded-chip bg-paper-2 px-1.5 py-0.5 text-micro font-medium text-ink-3">
               Portal
             </span>
           </Link>
@@ -29,13 +29,13 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
               <Link
                 key={l.href}
                 href={l.href}
-                className="press rounded-1 px-2.5 py-1 text-micro font-medium text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1"
+                className="press rounded-chip px-2.5 py-1 text-micro font-medium text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1"
               >
                 {l.label}
               </Link>
             ))}
           </nav>
-          <Link href="/sign-in" className="text-micro font-medium text-accent">
+          <Link href="/sign-in" className="text-micro font-medium text-action">
             Sign out
           </Link>
         </div>

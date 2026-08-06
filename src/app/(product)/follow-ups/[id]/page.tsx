@@ -51,7 +51,7 @@ export default async function FollowUpDetailPage({
             {
               label: 'Related',
               value: (
-                <Link href={item.relatedHref} className="text-accent">
+                <Link href={item.relatedHref} className="text-action">
                   {item.related}
                 </Link>
               ),
@@ -70,7 +70,10 @@ export default async function FollowUpDetailPage({
             Complete this follow-up, then update the linked opportunity stage if the conversation
             moved the deal forward.
           </p>
-          <Link href={item.relatedHref} className="mt-4 inline-block text-label font-medium text-accent">
+          <Link
+            href={item.relatedHref}
+            className="mt-4 inline-block text-label font-medium text-action"
+          >
             Open related record →
           </Link>
         </div>

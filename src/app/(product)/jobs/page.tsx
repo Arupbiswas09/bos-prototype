@@ -91,7 +91,7 @@ export default function JobsPage() {
             <div
               className={cn(
                 COL,
-                'hidden border-b border-line-1 bg-paper-2/80 text-micro font-medium text-ink-3 md:grid',
+                'hidden min-h-head border-b border-line-1 bg-paper-2 text-column font-semi uppercase text-ink-3 md:grid',
               )}
             >
               <span>Role</span>
@@ -155,7 +155,12 @@ export default function JobsPage() {
         }
       >
         <Field id="job-title" label="Title">
-          <TextInput id="job-title" value={title} onChange={setTitle} placeholder="Senior Consultant" />
+          <TextInput
+            id="job-title"
+            value={title}
+            onChange={setTitle}
+            placeholder="Senior Consultant"
+          />
         </Field>
         <Field id="job-org" label="Organization">
           <SelectField

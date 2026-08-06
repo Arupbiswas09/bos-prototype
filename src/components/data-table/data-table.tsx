@@ -45,21 +45,15 @@ export function DataTable<T extends { id: string }>({
   const allSelected = selectable && rows.length > 0 && selected!.size === rows.length;
 
   if (rows.length === 0) {
-    return (
-      <EmptyState
-        title={emptyTitle}
-        body={emptyBody}
-        action={emptyAction}
-      />
-    );
+    return <EmptyState title={emptyTitle} body={emptyBody} action={emptyAction} />;
   }
 
   return (
-    <div className="panel overflow-hidden">
+    <div className="overflow-hidden">
       <div
         className={cn(
           gridClassName,
-          'hidden border-b border-line-1 bg-paper-2 text-micro font-medium text-ink-3 sm:grid',
+          'hidden min-h-head border-b border-line-1 bg-paper-2 text-column font-semi uppercase text-ink-3 sm:grid',
         )}
       >
         {selectable ? (
@@ -69,10 +63,12 @@ export function DataTable<T extends { id: string }>({
               checked={allSelected}
               onChange={onToggleAll}
               aria-label="Select all"
-              className="size-3.5 accent-[var(--accent)]"
+              className="size-3.5 accent-[var(--action)]"
             />
           </span>
         ) : null}
+        {/* A head inherits its cells' alignment from the same `className`, so a
+            right-aligned number column cannot end up with a left-aligned head. */}
         {columns.map((c) => (
           <span key={c.id} className={c.className}>
             {c.header}
@@ -96,7 +92,7 @@ export function DataTable<T extends { id: string }>({
                     checked={checked}
                     onChange={() => onToggle?.(row.id)}
                     aria-label="Select row"
-                    className="size-3.5 accent-[var(--accent)]"
+                    className="size-3.5 accent-[var(--action)]"
                   />
                 </span>
               ) : null}

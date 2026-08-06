@@ -32,7 +32,7 @@ export function SearchField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         className={cn(
-          'h-control-md w-full rounded-1 bg-paper-0 pl-10 pr-3 text-label text-ink-1',
+          'h-control-md w-full rounded-chip bg-paper-0 pl-10 pr-3 text-label text-ink-1',
           'border border-line-2 outline-none transition-[border-color,box-shadow] duration-1',
           'placeholder:text-ink-4 focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--accent-tint)]',
         )}

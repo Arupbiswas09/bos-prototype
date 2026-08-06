@@ -21,7 +21,9 @@ export function SavedViewsBar({
   onImport?: () => void;
 }) {
   return (
-    <div className="mb-3 flex flex-wrap items-center gap-2 border-b border-line-1 pb-3">
+    /* No margin, no rule of its own: this sits as the scope row inside the
+       list surface, which owns the separator. */
+    <div className="flex flex-wrap items-center gap-2 px-3 py-2">
       <div className="flex flex-wrap gap-1">
         {views.map((v) => {
           const active = v.id === value;
@@ -31,7 +33,7 @@ export function SavedViewsBar({
               type="button"
               onClick={() => onChange(v.id)}
               className={cn(
-                'press rounded-2 px-2.5 py-1 text-micro font-medium transition-colors duration-1',
+                'press rounded-control px-2.5 py-1 text-micro font-medium transition-colors duration-1',
                 active
                   ? 'bg-action-tint text-action ring-1 ring-inset ring-action-line'
                   : 'text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1',
@@ -47,7 +49,7 @@ export function SavedViewsBar({
           <button
             type="button"
             onClick={onImport}
-            className="press inline-flex h-control-sm items-center gap-1.5 rounded-2 px-2 text-micro font-medium text-ink-3 hover-only:text-ink-1"
+            className="press inline-flex h-control-sm items-center gap-1.5 rounded-control px-2 text-micro font-medium text-ink-3 hover-only:text-ink-1"
           >
             <Upload className="size-3.5" strokeWidth={1.75} aria-hidden />
             Import
@@ -57,7 +59,7 @@ export function SavedViewsBar({
           <button
             type="button"
             onClick={onExport}
-            className="press inline-flex h-control-sm items-center gap-1.5 rounded-2 px-2 text-micro font-medium text-ink-3 hover-only:text-ink-1"
+            className="press inline-flex h-control-sm items-center gap-1.5 rounded-control px-2 text-micro font-medium text-ink-3 hover-only:text-ink-1"
           >
             <Download className="size-3.5" strokeWidth={1.75} aria-hidden />
             Export
@@ -79,15 +81,15 @@ export function BulkActionBar({
 }) {
   if (count === 0) return null;
   return (
-    <div className="mb-3 flex flex-wrap items-center gap-2 rounded-2 bg-action-tint px-3 py-2 ring-1 ring-inset ring-action-line">
-      <p className="nums text-micro font-medium text-action">{count} selected</p>
+    <div className="rule-b flex flex-wrap items-center gap-2 bg-paper-2 px-3 py-2">
+      <p className="nums text-micro font-medium text-ink-1">{count} selected</p>
       <div className="flex flex-wrap gap-1">
         {actions.map((a) => (
           <button
             key={a.label}
             type="button"
             onClick={a.onClick}
-            className="press rounded-1 bg-paper-0 px-2 py-1 text-micro font-medium text-ink-1 ring-1 ring-inset ring-line-1"
+            className="press rounded-control bg-paper-0 px-2 py-1 text-micro font-medium text-ink-1 ring-1 ring-inset ring-line-2"
           >
             {a.label}
           </button>
@@ -106,7 +108,9 @@ export function BulkActionBar({
 
 /** Download a simple CSV string as a file (preview). */
 export function downloadCsv(filename: string, rows: string[][]) {
-  const body = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const body = rows
+    .map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','))
+    .join('\n');
   const blob = new Blob([body], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');

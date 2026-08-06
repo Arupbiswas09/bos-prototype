@@ -14,7 +14,7 @@ export function BrandMark({
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-2 bg-action text-ink-inverse shadow-1',
+        'inline-flex shrink-0 items-center justify-center rounded-control bg-action text-ink-inverse',
         box,
         className,
       )}
@@ -27,7 +27,12 @@ export function BrandMark({
           strokeWidth="1.25"
           fill="none"
         />
-        <path d="M8 2v12M2 4.5l6 2.5 6-2.5" stroke="currentColor" strokeWidth="1.25" opacity="0.7" />
+        <path
+          d="M8 2v12M2 4.5l6 2.5 6-2.5"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          opacity="0.7"
+        />
       </svg>
     </span>
   );

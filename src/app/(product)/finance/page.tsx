@@ -54,65 +54,76 @@ export default function FinancePage() {
       <FadeIn delay={1} className="mb-6 flex flex-wrap gap-8 border-b border-line-1 pb-5">
         <div>
           <p className="text-micro font-medium text-ink-3">Budget risks</p>
-          <p className="nums mt-0.5 font-display text-display font-semi text-brick">{risks}</p>
+          <p className="nums mt-0.5 text-display font-semi text-ink-1">{risks}</p>
         </div>
         <div>
           <p className="text-micro font-medium text-ink-3">Needs action</p>
-          <p className="nums mt-0.5 font-display text-display font-semi text-copper">{pending}</p>
+          <p className="nums mt-0.5 text-display font-semi text-ink-1">{pending}</p>
         </div>
         <div>
           <p className="text-micro font-medium text-ink-3">Invoices due</p>
-          <p className="nums mt-0.5 font-display text-display font-semi text-action">€48k</p>
+          <p className="nums mt-0.5 text-display font-semi text-ink-1">€48k</p>
         </div>
       </FadeIn>
 
-      <FadeIn delay={2} className="mb-4 flex flex-col gap-3 rounded-3 bg-paper-0 px-3 py-2.5 shadow-1 ring-1 ring-line-1 sm:flex-row sm:items-center">
-        <SearchField
-          id="fin-search"
-          value={q}
-          onChange={setQ}
-          placeholder="Search item, org, type…"
-          className="w-full sm:max-w-[15rem]"
-        />
-        <FilterChips options={FILTERS} value={filter} onChange={setFilter} />
-        <p className="nums text-micro text-ink-3 sm:ml-auto">{visible.length} items</p>
-      </FadeIn>
+      {/* Toolbar fused to its list, as everywhere else in the product. */}
+      <FadeIn delay={2} className="list-surface panel overflow-hidden">
+        <div className="rule-b flex flex-col gap-3 px-3 py-2 sm:flex-row sm:items-center">
+          <SearchField
+            id="fin-search"
+            value={q}
+            onChange={setQ}
+            placeholder="Search item, org, type…"
+            className="w-full sm:max-w-[15rem]"
+          />
+          <FilterChips options={FILTERS} value={filter} onChange={setFilter} />
+          <p className="nums text-micro text-ink-3 sm:ml-auto">{visible.length} items</p>
+        </div>
 
-      <FadeIn delay={3}>
         <DataPanel>
           <ul>
-            {visible.map((f) => (
-              <li key={f.id} className="border-b border-line-1 last:border-b-0">
-                <button
-                  type="button"
-                  onClick={() => setActive(f)}
+            {visible.map((f) => {
+              const waiting =
+                f.status === 'Risk' || f.status === 'Pending' || f.status === 'Due';
+              return (
+                <li
+                  key={f.id}
                   className={cn(
-                    'press row-hover flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left',
-                    active?.id === f.id && 'bg-action-tint/50',
+                    'border-b border-line-1 last:border-b-0',
+                    waiting && 'decision-rule',
                   )}
                 >
-                  <div className="min-w-0">
-                    <p className="text-micro font-medium text-action">{f.kind}</p>
-                    <p className="mt-0.5 truncate text-label font-medium text-ink-1">{f.title}</p>
-                    <p className="mt-0.5 text-micro text-ink-3">{f.orgName}</p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3">
-                    <span className="nums text-label font-semi text-ink-1">{f.amount}</span>
-                    <StatusBadge tone={statusTone(f.status)}>{f.status}</StatusBadge>
-                  </div>
-                </button>
-              </li>
-            ))}
+                  <button
+                    type="button"
+                    onClick={() => setActive(f)}
+                    className={cn(
+                      'press row-hover flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left',
+                      active?.id === f.id && 'bg-paper-2',
+                    )}
+                  >
+                    <div className="min-w-0">
+                      <p className="text-micro font-medium text-ink-3">{f.kind}</p>
+                      <p className="mt-0.5 truncate text-label font-medium text-ink-1">{f.title}</p>
+                      <p className="mt-0.5 text-micro text-ink-3">{f.orgName}</p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-3">
+                      <span className="nums text-label font-semi text-ink-1">{f.amount}</span>
+                      <StatusBadge tone={statusTone(f.status)}>{f.status}</StatusBadge>
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </DataPanel>
       </FadeIn>
 
       {active ? (
-        <FadeIn className="mt-4 overflow-hidden rounded-3 bg-paper-0 p-5 shadow-1 ring-1 ring-line-1">
+        <FadeIn className="mt-4 overflow-hidden panel p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-micro font-medium text-action">{active.kind}</p>
-              <h2 className="mt-1 font-display text-title font-semi text-ink-1">{active.title}</h2>
+              <p className="text-micro font-medium text-ink-3">{active.kind}</p>
+              <h2 className="mt-1 text-title font-semi text-ink-1">{active.title}</h2>
               <p className="mt-1 text-label text-ink-3">
                 {active.orgName} · {active.amount}
               </p>

@@ -56,6 +56,24 @@
 }
 
 @layer utilities {
+  /* A list page is one object: scope row, refine row, table. Each of those
+     renders its own `.panel` for use in isolation, so inside the fused list
+     surface we flatten the nested ring and radius — otherwise you get a
+     bordered box inside a bordered box, which is the "two islands" look this
+     replaced. See ListToolbar. */
+  .list-surface > .panel {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* An empty state inside the list surface still needs breathing room; it has
+     no rows to give it height. */
+  .list-surface > .panel:only-child,
+  .list-surface > .panel:last-child {
+    border-bottom-left-radius: var(--r-3);
+    border-bottom-right-radius: var(--r-3);
+  }
+
   .veil {
     background-color: var(--paper-veil);
   }

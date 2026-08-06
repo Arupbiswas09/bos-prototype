@@ -54,7 +54,7 @@ const CREATE_ITEMS = [
 export function WorkTopbar() {
   const pathname = usePathname();
   const parts = pathname.split('/').filter(Boolean);
-  const section = parts[0] ? LABELS[parts[0]] ?? parts[0] : 'Dashboard';
+  const section = parts[0] ? (LABELS[parts[0]] ?? parts[0]) : 'Dashboard';
   const detail = parts.length > 1;
   const [createOpen, setCreateOpen] = useState(false);
   const createRef = useRef<HTMLDivElement>(null);
@@ -78,7 +78,7 @@ export function WorkTopbar() {
   }, [createOpen]);
 
   const control =
-    'press inline-flex h-control-md items-center justify-center rounded-2 text-label font-medium transition-colors duration-1';
+    'press inline-flex h-control-md items-center justify-center rounded-control text-label font-medium transition-colors duration-1';
 
   return (
     <div
@@ -87,6 +87,10 @@ export function WorkTopbar() {
         'bg-paper-0 px-4 lg:flex lg:px-8',
       )}
     >
+      {/* The trail always names where you are. Previously an index page showed
+          only "ATCON", leaving two-thirds of the bar empty and the bar itself
+          looking like unfinished chrome. The current section is a crumb whether
+          or not a record is open. */}
       <nav aria-label="Breadcrumb" className="flex min-w-0 flex-1 items-center gap-1.5 text-label">
         <Link
           href="/dashboard"
@@ -94,9 +98,9 @@ export function WorkTopbar() {
         >
           ATCON
         </Link>
+        <ChevronRight className="size-3.5 shrink-0 text-ink-4" strokeWidth={1.75} aria-hidden />
         {detail ? (
           <>
-            <ChevronRight className="size-3.5 shrink-0 text-ink-4" strokeWidth={1.75} aria-hidden />
             <Link
               href={parts[0] ? `/${parts[0]}` : '/dashboard'}
               className="truncate font-medium text-ink-2 transition-colors duration-1 hover-only:text-ink-1"
@@ -106,13 +110,20 @@ export function WorkTopbar() {
             <ChevronRight className="size-3.5 shrink-0 text-ink-4" strokeWidth={1.75} aria-hidden />
             <span className="truncate font-medium text-ink-1">Record</span>
           </>
-        ) : null}
+        ) : (
+          <span aria-current="page" className="truncate font-medium text-ink-1">
+            {section}
+          </span>
+        )}
       </nav>
 
       <div className="flex shrink-0 items-center gap-1.5">
         <button
           type="button"
-          className={cn(control, 'gap-2 px-2.5 text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1')}
+          className={cn(
+            control,
+            'gap-2 px-2.5 text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1',
+          )}
           title="Open command palette"
           onClick={() => document.dispatchEvent(new CustomEvent('bos:open-palette'))}
         >
@@ -123,7 +134,10 @@ export function WorkTopbar() {
         <div className="relative" ref={createRef}>
           <button
             type="button"
-            className={cn(control, 'gap-1.5 bg-action px-3 text-ink-inverse hover-only:bg-action-hover')}
+            className={cn(
+              control,
+              'gap-1.5 bg-action px-3 text-ink-inverse hover-only:bg-action-hover',
+            )}
             aria-expanded={createOpen}
             aria-haspopup="menu"
             onClick={() => setCreateOpen((v) => !v)}
@@ -135,7 +149,7 @@ export function WorkTopbar() {
           {createOpen ? (
             <div
               role="menu"
-              className="absolute right-0 top-[calc(100%+0.5rem)] z-30 w-52 overflow-hidden rounded-2 bg-paper-0 py-1 shadow-2 ring-1 ring-line-1 animate-surface-in"
+              className="absolute right-0 top-[calc(100%+0.5rem)] z-30 w-menu overflow-hidden rounded-control bg-paper-0 py-1 shadow-2 ring-1 ring-line-1 animate-surface-in"
             >
               {CREATE_ITEMS.map((item) => (
                 <Link
@@ -154,7 +168,10 @@ export function WorkTopbar() {
 
         <button
           type="button"
-          className={cn(control, 'relative size-control-md px-0 text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1')}
+          className={cn(
+            control,
+            'relative size-control-md px-0 text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1',
+          )}
           aria-label="Notifications — 2 unread"
           onClick={() => document.dispatchEvent(new CustomEvent('bos:open-notifications'))}
         >

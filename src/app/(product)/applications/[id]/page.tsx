@@ -73,14 +73,14 @@ export default function ApplicationDetailPage() {
         }
       >
         <div className="space-y-4">
-          <section className="rounded-3 bg-paper-0 p-5 shadow-1 ring-1 ring-line-1">
-            <h2 className="font-display text-title font-semi text-ink-1">Candidate profile</h2>
+          <section className="panel p-5">
+            <h2 className="text-title font-semi text-ink-1">Candidate profile</h2>
             <p className="mt-2 text-label text-ink-2">
               Application for {base.job}. Evidence stays on the record — no automated scoring of
               people.
             </p>
           </section>
-          <section className="rounded-3 bg-paper-0 p-5 shadow-1 ring-1 ring-line-1">
+          <section className="panel p-5">
             <h2 className="text-label font-semi text-ink-1">Next steps</h2>
             <ul className="mt-3 space-y-2 text-label text-ink-2">
               <li>· Confirm CV and portfolio attached</li>

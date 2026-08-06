@@ -22,27 +22,13 @@ const TONE: Record<NonNullable<WeekEvent['tone']>, string> = {
 };
 
 /** Dense work-week calendar — time labels + coloured event chips. */
-export function WeekCalendar({
-  events,
-  className,
-}: {
-  events: WeekEvent[];
-  className?: string;
-}) {
+export function WeekCalendar({ events, className }: { events: WeekEvent[]; className?: string }) {
   return (
-    <div
-      className={cn(
-        'overflow-hidden rounded-3 bg-paper-0 shadow-1 ring-1 ring-line-1',
-        className,
-      )}
-    >
+    <div className={cn('overflow-hidden panel', className)}>
       <div className="grid grid-cols-[3rem_repeat(5,1fr)] border-b border-line-1 bg-paper-2/70">
         <div className="border-r border-line-1" />
         {DAYS.map((d) => (
-          <div
-            key={d}
-            className="border-r border-line-1 px-2 py-2.5 text-center last:border-r-0"
-          >
+          <div key={d} className="border-r border-line-1 px-2 py-2.5 text-center last:border-r-0">
             <p className="text-micro font-medium text-ink-3">{d}</p>
           </div>
         ))}
@@ -58,23 +44,18 @@ export function WeekCalendar({
         {DAYS.map((d) => {
           const dayEvents = events.filter((e) => e.day === d);
           return (
-            <div
-              key={d}
-              className="space-y-1.5 border-r border-line-1 p-2 last:border-r-0"
-            >
+            <div key={d} className="space-y-1.5 border-r border-line-1 p-2 last:border-r-0">
               {dayEvents.map((e) => {
                 const chip = (
                   <div
                     className={cn(
-                      'rounded-2 px-2 py-1.5 ring-1 ring-inset transition-colors duration-1',
+                      'rounded-control px-2 py-1.5 ring-1 ring-inset transition-colors duration-1',
                       TONE[e.tone ?? 'action'],
                     )}
                   >
-                    <p className="nums text-micro font-medium text-action">{e.time}</p>
+                    <p className="nums text-micro font-medium text-ink-2">{e.time}</p>
                     <p className="truncate text-micro font-medium text-ink-1">{e.title}</p>
-                    {e.meta ? (
-                      <p className="truncate text-micro text-ink-3">{e.meta}</p>
-                    ) : null}
+                    {e.meta ? <p className="truncate text-micro text-ink-3">{e.meta}</p> : null}
                   </div>
                 );
                 return e.href ? (

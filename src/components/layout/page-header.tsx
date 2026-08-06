@@ -40,7 +40,9 @@ export function PageHeader({
           {title}
         </h1>
         {description ? (
-          <p className={cn('max-w-panel text-ink-2', dense ? 'mt-1 text-label' : 'mt-2 text-label')}>
+          <p
+            className={cn('max-w-panel text-ink-2', dense ? 'mt-1 text-label' : 'mt-2 text-label')}
+          >
             {description}
           </p>
         ) : null}
@@ -54,8 +56,8 @@ export function PhaseBanner({ phase }: { phase: 'v1' | 'later' }) {
   if (phase === 'v1') return null;
   return (
     <FadeIn className="panel mb-8 px-4 py-3 text-label text-ink-2">
-      <span className="font-medium text-ink-1">Later release.</span> First version is workbook
-      areas 1–8. This screen is a preview of the full product shape.
+      <span className="font-medium text-ink-1">Later release.</span> First version is workbook areas
+      1–8. This screen is a preview of the full product shape.
     </FadeIn>
   );
 }
@@ -96,7 +98,7 @@ export function SoftList({
   items: { title: string; meta: string; href?: string; status?: string }[];
 }) {
   return (
-    <section className="overflow-hidden rounded-3 bg-paper-0 shadow-1 ring-1 ring-line-1">
+    <section className="overflow-hidden panel">
       <div className="flex items-center justify-between gap-3 border-b border-line-1 px-4 py-2.5">
         <h2 className="text-label font-semi text-ink-1">{title}</h2>
         {action}
@@ -124,7 +126,7 @@ export function SoftList({
                 {item.status ? (
                   <StatusBadge tone={statusTone(item.status)}>{item.status}</StatusBadge>
                 ) : (
-                  <span aria-hidden className="row-actions shrink-0 text-accent">
+                  <span aria-hidden className="row-actions shrink-0 text-action">
                     →
                   </span>
                 )}
@@ -137,21 +139,6 @@ export function SoftList({
   );
 }
 
-export function DataPanel({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        'overflow-hidden rounded-3 bg-paper-0 shadow-1 ring-1 ring-line-1',
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
+export function DataPanel({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn('overflow-hidden panel', className)}>{children}</div>;
 }

@@ -55,55 +55,67 @@ export function ListToolbar({
 }) {
   return (
     <div>
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <header className="mb-block flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <h1 className="font-display text-display font-semi tracking-tight text-ink-1">{title}</h1>
-          {countLabel ? <p className="mt-1.5 nums text-micro text-ink-3">{countLabel}</p> : null}
+          {countLabel ? <p className="nums mt-1.5 text-micro text-ink-3">{countLabel}</p> : null}
         </div>
-        {primaryAction ? <Button onClick={onPrimaryAction}>{primaryAction}</Button> : null}
+        {primaryAction ? (
+          <Button variant="secondary" onClick={onPrimaryAction}>
+            {primaryAction}
+          </Button>
+        ) : null}
       </header>
 
-      <div className="mb-3 flex flex-col gap-3 rounded-3 bg-paper-0 px-3 py-2.5 shadow-1 ring-1 ring-line-1 sm:flex-row sm:items-center">
-        <SearchField
-          id={searchId}
-          value={searchValue}
-          onChange={onSearch}
-          placeholder={searchPlaceholder}
-          className="w-full sm:max-w-[15rem]"
-        />
-        {filters && filterValue && onFilter ? (
-          <div className="flex flex-wrap gap-0.5">
-            {filters.map((f) => {
-              const active = f.id === filterValue;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => onFilter(f.id)}
-                  className={cn(
-                    'press rounded-2 px-2.5 py-1 text-micro font-medium',
-                    active
-                      ? 'bg-action-tint text-action'
-                      : 'text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1',
-                  )}
-                >
-                  {f.label}
-                </button>
-              );
-            })}
-          </div>
-        ) : null}
-        <div className="flex items-center gap-1 sm:ml-auto">
-          {sortOptions && sortValue && onSort ? (
-            <SortMenu options={sortOptions} value={sortValue} onChange={onSort} />
+      {/* The list is ONE object: scope row, refine row, and the rows themselves
+          share a single border. Previously these were three separately-ringed
+          islands stacked with gaps between them, which read as three unrelated
+          things rather than one table you are narrowing down.
+          `list-surface` flattens the nested `.panel` a page renders for its
+          table — see globals.css. */}
+      <div className="list-surface panel overflow-hidden">
+        {views ? <div className="rule-b">{views}</div> : null}
+
+        <div className="rule-b flex flex-col gap-3 px-3 py-2 sm:flex-row sm:items-center">
+          <SearchField
+            id={searchId}
+            value={searchValue}
+            onChange={onSearch}
+            placeholder={searchPlaceholder}
+            className="w-full sm:max-w-[15rem]"
+          />
+          {filters && filterValue && onFilter ? (
+            <div className="flex flex-wrap gap-0.5">
+              {filters.map((f) => {
+                const active = f.id === filterValue;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => onFilter(f.id)}
+                    className={cn(
+                      'press rounded-control px-2.5 py-1 text-micro font-medium',
+                      active
+                        ? 'bg-action-tint text-action'
+                        : 'text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1',
+                    )}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
           ) : null}
-          {onView && view ? <ViewToggle value={view} onChange={onView} /> : null}
+          <div className="flex items-center gap-1 sm:ml-auto">
+            {sortOptions && sortValue && onSort ? (
+              <SortMenu options={sortOptions} value={sortValue} onChange={onSort} />
+            ) : null}
+            {onView && view ? <ViewToggle value={view} onChange={onView} /> : null}
+          </div>
         </div>
+
+        {children}
       </div>
-
-      {views}
-
-      {children}
     </div>
   );
 }
@@ -133,7 +145,7 @@ function SortMenu({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="press inline-flex h-control-sm items-center gap-1.5 rounded-2 px-2 text-micro font-medium text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1"
+        className="press inline-flex h-control-sm items-center gap-1.5 rounded-control px-2 text-micro font-medium text-ink-3 hover-only:bg-paper-2 hover-only:text-ink-1"
       >
         <ArrowDownUp className="size-3.5" strokeWidth={1.5} aria-hidden />
         Sort
@@ -141,7 +153,7 @@ function SortMenu({
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 top-[calc(100%+0.35rem)] z-20 min-w-40 overflow-hidden rounded-2 bg-paper-0 py-1 shadow-2 ring-1 ring-line-1"
+          className="absolute right-0 top-[calc(100%+0.35rem)] z-20 min-w-menu-sm overflow-hidden rounded-control bg-paper-0 py-1 shadow-2 ring-1 ring-line-1"
         >
           {options.map((o) => (
             <button

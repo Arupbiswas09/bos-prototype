@@ -54,7 +54,11 @@ export default function WorkPage() {
         dense
         title="My work"
         description="Your queue — due dates, priority, checklist."
-        actions={<Button onClick={() => setCreateOpen(true)}>New task</Button>}
+        actions={
+          <Button variant="secondary" onClick={() => setCreateOpen(true)}>
+            New task
+          </Button>
+        }
       />
 
       <ToastBanner message={message} />
@@ -62,42 +66,44 @@ export default function WorkPage() {
       <FadeIn delay={1} className="mb-5 flex flex-wrap gap-6 border-b border-line-1 pb-5">
         <div>
           <p className="text-micro font-medium text-ink-3">Open</p>
-          <p className="nums mt-0.5 font-display text-title font-semi text-ink-1">{openCount}</p>
+          <p className="nums mt-0.5 text-display font-semi text-ink-1">{openCount}</p>
         </div>
         <div>
           <p className="text-micro font-medium text-ink-3">High priority</p>
-          <p className="nums mt-0.5 font-display text-title font-semi text-copper">{highCount}</p>
+          <p className="nums mt-0.5 text-display font-semi text-ink-1">{highCount}</p>
         </div>
         <div>
           <p className="text-micro font-medium text-ink-3">Due today</p>
-          <p className="nums mt-0.5 font-display text-title font-semi text-action">
+          <p className="nums mt-0.5 text-display font-semi text-ink-1">
             {items.filter((w) => w.due === 'Today' && !(done[w.id] ?? w.done)).length}
           </p>
         </div>
       </FadeIn>
 
-      <FadeIn delay={2} className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <FilterChips options={FILTERS} value={filter} onChange={setFilter} />
-        <p className="nums text-micro font-medium text-ink-3">{rows.length} issues</p>
-      </FadeIn>
+      {/* Filter row and table are one object, same as every other list in the
+          product — see ListToolbar and globals.css `.list-surface`. */}
+      <FadeIn delay={2} className="list-surface panel overflow-hidden">
+        <div className="rule-b flex flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
+          <FilterChips options={FILTERS} value={filter} onChange={setFilter} />
+          <p className="nums text-micro font-medium text-ink-3">{rows.length} issues</p>
+        </div>
 
-      <FadeIn delay={3}>
         {rows.length === 0 ? (
           <EmptyState
             title="Inbox clear"
             body="No open work for this filter. Create a task or switch filters."
             action={
-              <Button size="sm" onClick={() => setCreateOpen(true)}>
+              <Button size="sm" variant="secondary" onClick={() => setCreateOpen(true)}>
                 New task
               </Button>
             }
           />
         ) : (
-          <ul className="overflow-hidden rounded-3 bg-paper-0 shadow-1 ring-1 ring-line-1">
+          <ul className="overflow-hidden panel">
             <li
               className={cn(
                 COL,
-                'hidden border-b border-line-1 bg-paper-2/80 text-micro font-medium text-ink-3 md:grid',
+                'hidden min-h-head border-b border-line-1 bg-paper-2 text-column font-semi uppercase text-ink-3 md:grid',
               )}
             >
               <span className="w-4" />
@@ -183,7 +189,12 @@ export default function WorkPage() {
         }
       >
         <Field id="task-title" label="Title">
-          <TextInput id="task-title" value={title} onChange={setTitle} placeholder="Prepare kickoff…" />
+          <TextInput
+            id="task-title"
+            value={title}
+            onChange={setTitle}
+            placeholder="Prepare kickoff…"
+          />
         </Field>
         <Field id="task-assignee" label="Assignee">
           <TextInput id="task-assignee" value={assignee} onChange={setAssignee} />

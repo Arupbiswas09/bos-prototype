@@ -17,9 +17,7 @@ export default function VendorPortalPage() {
     <div>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-micro font-medium uppercase tracking-wide text-ink-4">
-            Vendor portal
-          </p>
+          <p className="text-micro font-medium text-ink-4">Vendor portal</p>
           <h1 className="mt-1 text-title font-semi text-ink-1">Nordic Hardware AS</h1>
           <p className="mt-1 text-label text-ink-2">
             Assigned work, assets, documents, and purchase context — nothing else.

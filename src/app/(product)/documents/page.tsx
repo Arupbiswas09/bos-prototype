@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
@@ -109,7 +109,7 @@ export default function DocumentsPage() {
                     href={`/documents/${d.id}`}
                     className="press flex items-center gap-3 px-3 py-2.5 hover-only:bg-paper-2/70"
                   >
-                    <span className="flex size-10 items-center justify-center rounded-2 bg-accent-tint text-accent">
+                    <span className="flex size-10 items-center justify-center rounded-control bg-paper-2 text-ink-3">
                       <FileText className="size-4" strokeWidth={1.75} aria-hidden />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -232,7 +232,9 @@ export default function DocumentsPage() {
             ]}
           />
         </Field>
-        <p className="text-micro text-ink-4">Preview only — binary storage when Documents API is live.</p>
+        <p className="text-micro text-ink-4">
+          Preview only — binary storage when Documents API is live.
+        </p>
       </Sheet>
     </>
   );

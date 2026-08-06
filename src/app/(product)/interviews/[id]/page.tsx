@@ -77,15 +77,15 @@ export default function InterviewDetailPage() {
         }
       >
         <div className="space-y-4">
-          <section className="rounded-3 bg-paper-0 p-5 shadow-1 ring-1 ring-line-1">
-            <h2 className="font-display text-title font-semi text-ink-1">Brief</h2>
+          <section className="panel p-5">
+            <h2 className="text-title font-semi text-ink-1">Brief</h2>
             <p className="mt-2 text-label text-ink-2">
               Structured conversation for {base.job} at {base.orgName}. Capture outcomes after the
               call — Business OS does not rank candidates.
             </p>
           </section>
-          <section className="rounded-3 bg-action-tint/50 p-5 ring-1 ring-action-line">
-            <h2 className="text-label font-semi text-action">Outcome checklist</h2>
+          <section className="panel p-5">
+            <h2 className="text-label font-semi text-ink-1">Outcome checklist</h2>
             <ul className="mt-3 space-y-2 text-label text-ink-2">
               <li>· Strengths observed</li>
               <li>· Gaps / risks</li>

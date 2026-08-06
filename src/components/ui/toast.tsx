@@ -23,7 +23,7 @@ export function ToastBanner({ message, className }: { message: string; className
     <p
       role="status"
       className={cn(
-        'mb-3 rounded-2 bg-moss-tint px-3 py-2 text-micro font-medium text-moss ring-1 ring-inset ring-moss-line',
+        'mb-3 rounded-control bg-moss-tint px-3 py-2 text-micro font-medium text-moss ring-1 ring-inset ring-moss-line',
         className,
       )}
     >

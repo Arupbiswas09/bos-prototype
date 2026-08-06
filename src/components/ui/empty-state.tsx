@@ -19,13 +19,13 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-3 bg-paper-0 text-center shadow-1 ring-1 ring-line-1',
+        'panel flex flex-col items-center justify-center text-center',
         compact ? 'px-6 py-10' : 'px-8 py-16',
         className,
       )}
     >
       <div
-        className="mb-4 flex size-12 items-center justify-center rounded-3 bg-action-tint text-action ring-1 ring-action-line"
+        className="mb-4 flex size-12 items-center justify-center rounded-surface bg-paper-2 text-ink-3 ring-1 ring-line-1"
         aria-hidden
       >
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -34,10 +34,15 @@ export function EmptyState({
             stroke="currentColor"
             strokeWidth="1.4"
           />
-          <path d="M10 3v12.5M3 5.5l7 2.5 7-2.5" stroke="currentColor" strokeWidth="1.4" opacity="0.65" />
+          <path
+            d="M10 3v12.5M3 5.5l7 2.5 7-2.5"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            opacity="0.65"
+          />
         </svg>
       </div>
-      <p className="font-display text-title font-semi text-ink-1">{title}</p>
+      <p className="text-title font-semi text-ink-1">{title}</p>
       <p className="mt-2 max-w-sm text-label text-ink-3">{body}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>

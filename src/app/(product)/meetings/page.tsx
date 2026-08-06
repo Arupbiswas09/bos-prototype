@@ -106,7 +106,7 @@ export default function MeetingsPage() {
                     </p>
                   </div>
                   <div className="flex items-center gap-3 text-micro text-ink-2">
-                    <span className="nums font-medium text-action">{m.when}</span>
+                    <span className="nums font-medium text-ink-1">{m.when}</span>
                     <span className="nums text-ink-3">{m.attendees} people</span>
                   </div>
                 </li>

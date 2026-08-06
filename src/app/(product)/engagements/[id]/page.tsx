@@ -61,7 +61,7 @@ export default async function EngagementDetailPage({
             {
               label: 'Organization',
               value: orgId ? (
-                <Link href={`/organizations/${orgId}`} className="text-accent">
+                <Link href={`/organizations/${orgId}`} className="text-action">
                   {eng.orgName}
                 </Link>
               ) : (
@@ -126,7 +126,7 @@ export default async function EngagementDetailPage({
                     Due {w.due} · {w.priority}
                   </p>
                 </div>
-                <Link href="/work" className="text-label font-medium text-accent">
+                <Link href="/work" className="text-label font-medium text-action">
                   Open
                 </Link>
               </li>

@@ -17,10 +17,7 @@ const RoleContext = createContext<RoleContextValue | null>(null);
 
 export function RoleProvider({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<Role>('leadership');
-  const value = useMemo(
-    () => ({ role, setRole, label: ROLE_LABELS[role] }),
-    [role],
-  );
+  const value = useMemo(() => ({ role, setRole, label: ROLE_LABELS[role] }), [role]);
   return <RoleContext.Provider value={value}>{children}</RoleContext.Provider>;
 }
 

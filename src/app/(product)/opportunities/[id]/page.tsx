@@ -58,7 +58,7 @@ export default async function OpportunityDetailPage({
             {
               label: 'Organization',
               value: orgId ? (
-                <Link href={`/organizations/${orgId}`} className="text-accent">
+                <Link href={`/organizations/${orgId}`} className="text-action">
                   {opp.orgName}
                 </Link>
               ) : (

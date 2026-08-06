@@ -21,7 +21,6 @@ import {
   PROPOSALS,
   WORK,
 } from '@/lib/mock/crm';
-import { cn } from '@/lib/cn';
 import type { Role } from '@/lib/nav';
 
 /**
@@ -38,7 +37,8 @@ export default function DashboardPage() {
         className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
       >
         <div className="min-w-0 max-w-xl">
-          <p className="mb-1.5 text-micro font-medium text-action">{dateLine()}</p>
+          {/* Ink, not teal: a date is not something you can click. */}
+          <p className="mb-1.5 text-micro font-medium text-ink-3">{dateLine()}</p>
           <h1 className="font-display text-hero font-semi tracking-tight text-ink-1">
             {titleFor(role)}
           </h1>
@@ -80,7 +80,8 @@ function titleFor(role: Role): string {
 
 function insightFor(role: Role): string {
   if (role === 'sales') return '3 follow-ups due · Helix Soft proposal in review';
-  if (role === 'recruiter' || role === 'hr') return '2 interviews this week · 4 applications waiting';
+  if (role === 'recruiter' || role === 'hr')
+    return '2 interviews this week · 4 applications waiting';
   if (role === 'delivery' || role === 'manager') return 'Vista Health needs an owner · 2 tasks due';
   if (role === 'leadership' || role === 'admin')
     return 'Three items need a yes or no before the rest of the day.';
@@ -118,7 +119,11 @@ function metricsFor(role: Role) {
     ];
   if (role === 'finance')
     return [
-      { label: 'Risks', value: String(FINANCE.filter((f) => f.kind === 'Risk').length), delta: '+1' },
+      {
+        label: 'Risks',
+        value: String(FINANCE.filter((f) => f.kind === 'Risk').length),
+        delta: '+1',
+      },
       {
         label: 'Pending',
         value: String(FINANCE.filter((f) => f.status === 'Pending' || f.status === 'Due').length),
@@ -154,47 +159,60 @@ function QuietList({
     <section>
       <div className="mb-3 flex items-baseline justify-between gap-2">
         <h2 className="text-title font-semi text-ink-1">{title}</h2>
-        <Link href={href} className="text-micro font-medium text-accent hover-only:text-accent-hover">
+        <Link
+          href={href}
+          className="text-micro font-medium text-action hover-only:text-action-hover"
+        >
           {linkLabel}
         </Link>
       </div>
-      <div className="overflow-hidden rounded-3 bg-paper-0 shadow-1 ring-1 ring-line-1">{children}</div>
+      <div className="overflow-hidden panel">{children}</div>
     </section>
   );
 }
 
-/** Spendesk hero — tonal decision surface, not another gray box. */
+/** Decide-first: the queue on the left, context that follows you on the right. */
 function LeadershipBody() {
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-      <div className="space-y-10 lg:col-span-7">
+    /* `items-start` + a sticky right column. The two columns are never the
+       same height — the queue grows with the day's work — and a short static
+       right column leaves a well of dead canvas beneath it. Sticking it keeps
+       pipeline and follow-ups in view while the queue scrolls, so the
+       imbalance reads as intent rather than as an unfinished page. */
+    <div className="grid items-start gap-section lg:grid-cols-12 lg:gap-block">
+      <div className="space-y-section lg:col-span-7">
         <section>
           <div className="mb-3 flex items-baseline justify-between gap-2">
-            <h2 className="font-display text-title font-semi text-ink-1">Needs a decision</h2>
+            <h2 className="text-title font-semi text-ink-1">Needs a decision</h2>
             <Link
               href="/approvals"
-              className="text-micro font-medium text-accent hover-only:text-accent-hover"
+              className="text-micro font-medium text-action hover-only:text-action-hover"
             >
               All approvals
             </Link>
           </div>
-          <div className="overflow-hidden rounded-3 bg-action-tint/60 ring-1 ring-action-line">
+          {/* The decision rule, not a tint block. A wash of teal behind four
+              rows says "this region is teal-ish"; a rule on the leading edge
+              of each row says "this one is waiting on you" — and it leaves the
+              rows white, so the type and the buttons stay legible. The old
+              version also lightened only the first row, which read as a
+              rendering bug rather than as hierarchy. */}
+          <div className="panel overflow-hidden">
             <ul>
-              {APPROVALS.map((a, i) => (
-                <li
-                  key={a.id}
-                  className={cn(
-                    'border-b border-action-line/50 last:border-b-0',
-                    i === 0 && 'bg-paper-0/50',
-                  )}
-                >
+              {APPROVALS.map((a) => (
+                <li key={a.id} className="decision-rule border-b border-line-1 last:border-b-0">
                   <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-1 bg-action/10 px-1.5 py-0.5 text-micro font-medium text-action">
+                        {/* Taxonomy, not status and not an action — so it
+                            stays ink. Teal here competes with Approve. */}
+                        <span className="rounded-chip bg-paper-2 px-1.5 py-0.5 text-micro font-medium text-ink-2">
                           {a.type}
                         </span>
-                        <DueLabel date={a.due} urgent={a.due === 'Today' || a.due.includes('Over')} />
+                        <DueLabel
+                          date={a.due}
+                          urgent={a.due === 'Today' || a.due.includes('Over')}
+                        />
                       </div>
                       {a.href ? (
                         <Link
@@ -204,7 +222,9 @@ function LeadershipBody() {
                           {a.title}
                         </Link>
                       ) : (
-                        <p className="mt-1.5 truncate text-lead font-medium text-ink-1">{a.title}</p>
+                        <p className="mt-1.5 truncate text-lead font-medium text-ink-1">
+                          {a.title}
+                        </p>
                       )}
                       <p className="mt-0.5 text-micro text-ink-3">{a.meta}</p>
                     </div>
@@ -227,7 +247,10 @@ function LeadershipBody() {
               .slice(0, 5)
               .map((w) => (
                 <li key={w.id} className="border-b border-line-1 last:border-b-0">
-                  <Link href="/work" className="press row-hover flex items-center gap-3 px-4 py-2.5">
+                  <Link
+                    href="/work"
+                    className="press row-hover flex items-center gap-3 px-4 py-2.5"
+                  >
                     <IssueKey value={w.key} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-label font-medium text-ink-1">{w.title}</p>
@@ -243,13 +266,13 @@ function LeadershipBody() {
         </QuietList>
       </div>
 
-      <div className="space-y-8 lg:col-span-5">
-        <section className="rounded-3 bg-paper-0 p-5 shadow-1 ring-1 ring-line-1">
+      <div className="space-y-block lg:sticky lg:top-topbar lg:col-span-5">
+        <section className="panel p-5">
           <div className="mb-4 flex items-baseline justify-between gap-2">
             <h2 className="text-title font-semi text-ink-1">Pipeline</h2>
             <Link
               href="/opportunities"
-              className="text-micro font-medium text-accent hover-only:text-accent-hover"
+              className="text-micro font-medium text-action hover-only:text-action-hover"
             >
               Deals
             </Link>
@@ -357,36 +380,32 @@ function SalesBody() {
 
 function RecruiterBody() {
   return (
-    <div className="grid gap-8 lg:grid-cols-2">
-      <section className="rounded-3 bg-sea-tint/50 p-5 ring-1 ring-sea-line">
-        <div className="mb-4 flex items-baseline justify-between">
-          <h2 className="font-display text-title font-semi text-ink-1">Interviews</h2>
-          <Link href="/interviews" className="text-micro font-medium text-sea">
-            Calendar
-          </Link>
-        </div>
-        <ul className="space-y-3">
+    <div className="grid items-start gap-block lg:grid-cols-2">
+      <QuietList title="Interviews" href="/interviews" linkLabel="Calendar">
+        <ul>
           {INTERVIEWS.filter((i) => i.stage !== 'Done')
             .slice(0, 5)
             .map((i) => (
-              <li
-                key={i.id}
-                className="flex items-start justify-between gap-3 border-b border-sea-line/40 pb-3 last:border-0 last:pb-0"
-              >
-                <div>
-                  <p className="text-label font-medium text-ink-1">{i.candidate}</p>
-                  <p className="text-micro text-ink-3">
-                    {i.job} · {i.mode}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="nums text-label font-medium text-sea">{i.when}</p>
-                  <StatusBadge tone={statusTone(i.stage)}>{i.stage}</StatusBadge>
-                </div>
+              <li key={i.id} className="decision-rule border-b border-line-1 last:border-b-0">
+                <Link
+                  href={`/interviews/${i.id}`}
+                  className="press row-hover flex items-start justify-between gap-3 px-4 py-2.5"
+                >
+                  <div className="min-w-0">
+                    <p className="text-label font-medium text-ink-1">{i.candidate}</p>
+                    <p className="text-micro text-ink-3">
+                      {i.job} · {i.mode}
+                    </p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="nums text-label font-medium text-ink-2">{i.when}</p>
+                    <StatusBadge tone={statusTone(i.stage)}>{i.stage}</StatusBadge>
+                  </div>
+                </Link>
               </li>
             ))}
         </ul>
-      </section>
+      </QuietList>
       <QuietList title="Open work" href="/work" linkLabel="Queue">
         <ul>
           {WORK.slice(0, 5).map((w) => (
@@ -406,12 +425,12 @@ function RecruiterBody() {
 function DeliveryBody() {
   const atRisk = WORK.filter((w) => w.priority === 'High' || w.due === 'Today').slice(0, 4);
   return (
-    <div className="grid gap-8 lg:grid-cols-12">
+    <div className="grid items-start gap-block lg:grid-cols-12">
       <div className="lg:col-span-7">
         <QuietList title="At risk & due" href="/work" linkLabel="All work">
           <ul>
             {atRisk.map((w) => (
-              <li key={w.id} className="border-b border-line-1 last:border-b-0">
+              <li key={w.id} className="decision-rule border-b border-line-1 last:border-b-0">
                 <Link href="/work" className="press row-hover flex items-center gap-3 px-4 py-2.5">
                   <IssueKey value={w.key} />
                   <span className="min-w-0 flex-1 truncate text-label font-medium text-ink-1">
@@ -425,13 +444,15 @@ function DeliveryBody() {
           </ul>
         </QuietList>
       </div>
-      <div className="lg:col-span-5">
+      <div className="lg:sticky lg:top-topbar lg:col-span-5 lg:self-start">
         <QuietList title="Approvals" href="/approvals" linkLabel="Inbox">
           <ul>
             {APPROVALS.map((a) => (
-              <li key={a.id} className="border-b border-line-1 px-4 py-2.5 last:border-b-0">
-                <p className="text-label font-medium text-ink-1">{a.title}</p>
-                <p className="text-micro text-ink-3">{a.meta}</p>
+              <li key={a.id} className="decision-rule border-b border-line-1 last:border-b-0">
+                <div className="px-4 py-2.5">
+                  <p className="text-label font-medium text-ink-1">{a.title}</p>
+                  <p className="text-micro text-ink-3">{a.meta}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -443,34 +464,40 @@ function DeliveryBody() {
 
 function FinanceBody() {
   return (
-    <div className="grid gap-8 lg:grid-cols-12">
+    <div className="grid items-start gap-block lg:grid-cols-12">
       <div className="lg:col-span-7">
         <section>
           <div className="mb-3 flex items-baseline justify-between gap-2">
-            <h2 className="font-display text-title font-semi text-ink-1">Needs attention</h2>
-            <Link href="/finance" className="text-micro font-medium text-accent">
+            <h2 className="text-title font-semi text-ink-1">Needs attention</h2>
+            <Link
+              href="/finance"
+              className="text-micro font-medium text-action hover-only:text-action-hover"
+            >
               Finance desk
             </Link>
           </div>
-          <ul className="overflow-hidden rounded-3 bg-copper-tint/60 ring-1 ring-copper-line">
-            {FINANCE.filter((f) => f.status === 'Risk' || f.status === 'Pending' || f.status === 'Due').map(
-              (f) => (
-                <li key={f.id} className="border-b border-copper-line/40 px-5 py-3.5 last:border-b-0">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-micro font-medium text-copper">{f.kind}</p>
-                      <p className="truncate text-label font-medium text-ink-1">{f.title}</p>
-                      <p className="text-micro text-ink-3">{f.orgName}</p>
-                    </div>
-                    <span className="nums shrink-0 text-label font-semi text-ink-1">{f.amount}</span>
+          <ul className="panel overflow-hidden">
+            {FINANCE.filter(
+              (f) => f.status === 'Risk' || f.status === 'Pending' || f.status === 'Due',
+            ).map((f) => (
+              <li key={f.id} className="decision-rule border-b border-line-1 last:border-b-0">
+                <Link
+                  href="/finance"
+                  className="press row-hover flex items-center justify-between gap-3 px-5 py-3.5"
+                >
+                  <div className="min-w-0">
+                    <p className="text-micro font-medium text-ink-3">{f.kind}</p>
+                    <p className="truncate text-label font-medium text-ink-1">{f.title}</p>
+                    <p className="text-micro text-ink-3">{f.orgName}</p>
                   </div>
-                </li>
-              ),
-            )}
+                  <span className="nums shrink-0 text-label font-semi text-ink-1">{f.amount}</span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </section>
       </div>
-      <div className="lg:col-span-5">
+      <div className="lg:sticky lg:top-topbar lg:col-span-5 lg:self-start">
         <QuietList title="Recent invoices" href="/finance" linkLabel="All">
           <ul>
             {FINANCE.filter((f) => f.kind === 'Invoice').map((f) => (

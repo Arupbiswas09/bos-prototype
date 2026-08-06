@@ -18,7 +18,7 @@ export default function PartnerPortalPage() {
     <div>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-micro font-medium uppercase tracking-wide text-ink-4">
+          <p className="text-micro font-medium text-ink-4">
             Partner portal
           </p>
           <h1 className="mt-1 text-title font-semi text-ink-1">Nordic Talent Co</h1>

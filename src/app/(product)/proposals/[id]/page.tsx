@@ -56,7 +56,7 @@ export default async function ProposalDetailPage({
             {
               label: 'Organization',
               value: orgId ? (
-                <Link href={`/organizations/${orgId}`} className="text-accent">
+                <Link href={`/organizations/${orgId}`} className="text-action">
                   {proposal.orgName}
                 </Link>
               ) : (
@@ -66,7 +66,7 @@ export default async function ProposalDetailPage({
             {
               label: 'Opportunity',
               value: opp ? (
-                <Link href={`/opportunities/${opp.id}`} className="text-accent">
+                <Link href={`/opportunities/${opp.id}`} className="text-action">
                   {proposal.oppName}
                 </Link>
               ) : (

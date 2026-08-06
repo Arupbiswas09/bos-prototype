@@ -65,7 +65,11 @@ export default function InterviewsPage() {
       meta: i.job,
       href: `/interviews/${i.id}`,
       tone:
-        i.mode === 'On-site' ? ('moss' as const) : i.mode === 'Phone' ? ('copper' as const) : ('action' as const),
+        i.mode === 'On-site'
+          ? ('moss' as const)
+          : i.mode === 'Phone'
+            ? ('copper' as const)
+            : ('action' as const),
     }));
 
   return (
@@ -164,7 +168,12 @@ export default function InterviewsPage() {
         }
       >
         <Field id="iv-cand" label="Candidate">
-          <TextInput id="iv-cand" value={candidate} onChange={setCandidate} placeholder="Sofia Lind" />
+          <TextInput
+            id="iv-cand"
+            value={candidate}
+            onChange={setCandidate}
+            placeholder="Sofia Lind"
+          />
         </Field>
         <Field id="iv-job" label="Job">
           <SelectField

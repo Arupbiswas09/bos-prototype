@@ -120,20 +120,30 @@ export default {
       'control-md': 'var(--control-md)',
       'control-lg': 'var(--control-lg)',
       touch: 'var(--touch-min)',
+
+      /* The vertical rhythm lives in `spacing` rather than in `gap`, because
+         `space-y-*`, `p-*` and `m-*` all derive from this key and `gap` alone
+         does not reach them — `space-y-section` against a gap-only token
+         generates no CSS at all and the rhythm silently vanishes. */
+      block: 'var(--block-gap)',
+      section: 'var(--section-gap)',
     },
 
+    /* Named by ROLE, not by size. `rounded-3` invites picking a corner by eye
+       until a card and its table disagree; `rounded-surface` does not. */
     borderRadius: {
       none: '0px',
-      1: 'var(--r-1)',
-      2: 'var(--r-2)',
-      3: 'var(--r-3)',
-      4: 'var(--r-4)',
+      chip: 'var(--r-1)',
+      control: 'var(--r-2)',
+      surface: 'var(--r-3)',
+      hero: 'var(--r-4)',
       full: 'var(--r-full)',
     },
 
+    /* Only the two float levels. An in-page panel is a hairline — see the
+       `.panel` utility below. */
     boxShadow: {
       none: 'none',
-      1: 'var(--shadow-1)',
       2: 'var(--shadow-2)',
       3: 'var(--shadow-3)',
     },
@@ -166,6 +176,11 @@ export default {
         'var(--text-micro)',
         { lineHeight: 'var(--lh-tight)', letterSpacing: 'var(--ls-micro)' },
       ],
+      /* Table column heads only. Pair with `uppercase`. */
+      column: [
+        'var(--text-micro)',
+        { lineHeight: 'var(--lh-tight)', letterSpacing: 'var(--ls-column)' },
+      ],
     },
 
     fontWeight: {
@@ -192,10 +207,23 @@ export default {
     /* ------------------------------------------------------------------ */
     extend: {
       maxWidth: { content: 'var(--content-max)', panel: 'var(--panel-w)' },
-      width: { rail: 'var(--rail-w)', panel: 'var(--panel-w)' },
-      height: { topbar: 'var(--topbar-h)', row: 'var(--row-h)', chart: 'var(--chart-h)' },
+      width: {
+        rail: 'var(--rail-w)',
+        panel: 'var(--panel-w)',
+        menu: 'var(--menu-w)',
+      },
+      height: {
+        topbar: 'var(--topbar-h)',
+        row: 'var(--row-h)',
+        head: 'var(--head-h)',
+        chart: 'var(--chart-h)',
+      },
       minHeight: { touch: 'var(--touch-min)', row: 'var(--row-h)' },
-      minWidth: { touch: 'var(--touch-min)' },
+      minWidth: {
+        touch: 'var(--touch-min)',
+        menu: 'var(--menu-w)',
+        'menu-sm': 'var(--menu-w-sm)',
+      },
       backdropBlur: { veil: 'var(--blur-veil)' },
       zIndex: { rail: '30', topbar: '40', overlay: '50', palette: '60' },
 
@@ -259,21 +287,29 @@ export default {
           WebkitMaskImage: 'linear-gradient(to bottom, transparent 0, #000 var(--s-6))',
         },
 
-        /* THE in-page surface. Every panel, card, table and chart uses this
-           and nothing else, so the product's whole surface treatment can be
-           changed by editing these three lines.
+        /* THE in-page surface. Every panel, card, table, toolbar and chart
+           uses this and nothing else, so the product's whole surface
+           treatment can be changed by editing these three lines.
 
            A ring rather than a border: a 1px border changes the box's size
-           and would knock a 48px table row to 49px. The ring is painted, not
+           and would knock a 44px table row to 45px. The ring is painted, not
            laid out. No shadow — elevation is reserved for things that float
            away (menus, dialogs, the palette, the bulk bar). */
         '.panel': {
           backgroundColor: 'var(--paper-0)',
-          borderRadius: 'var(--r-2)',
+          borderRadius: 'var(--r-3)',
           boxShadow: '0 0 0 1px var(--line-1)',
         },
         '.panel-interactive:hover': {
           boxShadow: '0 0 0 1px var(--line-2)',
+        },
+
+        /* THE signature device. A teal rule on the leading edge means this
+           row is waiting on you. Not "important", not "new", not "selected" —
+           waiting on you. At most one contiguous group per view region, or it
+           stops carrying meaning. See docs/DESIGN.md. */
+        '.decision-rule': {
+          boxShadow: 'inset var(--rule-w) 0 0 0 var(--action)',
         },
 
         /* A strip that scrolls sideways without showing a bar. Only for a

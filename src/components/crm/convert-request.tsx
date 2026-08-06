@@ -57,12 +57,16 @@ export function ConvertRequestActions({
         <Field id="conv-name" label="Opportunity name">
           <TextInput id="conv-name" value={name} onChange={setName} />
         </Field>
-        <Field id="conv-org" label="Organization" hint="Linked from the request — read only in preview.">
+        <Field
+          id="conv-org"
+          label="Organization"
+          hint="Linked from the request — read only in preview."
+        >
           <input
             id="conv-org"
             readOnly
             value={orgName}
-            className="h-control-md w-full rounded-1 border border-line-2 bg-paper-2 px-3 text-label text-ink-2 outline-none"
+            className="h-control-md w-full rounded-chip border border-line-2 bg-paper-2 px-3 text-label text-ink-2 outline-none"
           />
         </Field>
         <Field id="conv-stage" label="Stage">
@@ -77,9 +81,14 @@ export function ConvertRequestActions({
           <TextInput id="conv-value" value={value} onChange={setValue} placeholder="e.g. €48k" />
         </Field>
         <Field id="conv-notes" label="Qualification notes to carry forward">
-          <TextArea id="conv-notes" value={notes} onChange={setNotes} placeholder="Need, urgency, buying role…" />
+          <TextArea
+            id="conv-notes"
+            value={notes}
+            onChange={setNotes}
+            placeholder="Need, urgency, buying role…"
+          />
         </Field>
-        <p className="rounded-2 bg-accent-tint px-3 py-2 text-micro text-ink-2">
+        <p className="rounded-control bg-accent-tint px-3 py-2 text-micro text-ink-2">
           Preview UI — when the API is connected, this creates an Opportunity and marks the Request
           Converted (workbook CRM flow).
         </p>

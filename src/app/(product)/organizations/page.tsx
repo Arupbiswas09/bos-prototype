@@ -157,11 +157,11 @@ export default function OrganizationsPage() {
             }
           />
         ) : (
-          <div className="overflow-hidden rounded-3 bg-paper-0 shadow-1 ring-1 ring-line-1">
+          <div className="overflow-hidden panel">
             <div
               className={cn(
                 COL,
-                'hidden border-b border-line-1 bg-paper-2/80 text-micro font-medium text-ink-3 sm:grid',
+                'hidden min-h-head border-b border-line-1 bg-paper-2 text-column font-semi uppercase text-ink-3 sm:grid',
               )}
             >
               <span>
@@ -189,10 +189,7 @@ export default function OrganizationsPage() {
                 return (
                   <li
                     key={org.id}
-                    className={cn(
-                      'border-b border-line-1 last:border-b-0',
-                      isSel && 'bg-action-tint/40',
-                    )}
+                    className={cn('border-b border-line-1 last:border-b-0', isSel && 'bg-paper-2')}
                   >
                     <div className={cn(COL, 'row-hover')}>
                       <span className="flex items-center">
@@ -233,7 +230,7 @@ export default function OrganizationsPage() {
                               flash('Status saved (preview)');
                             }}
                             autoFocus
-                            className="h-control-sm rounded-1 bg-paper-2 px-1.5 text-micro text-ink-1 ring-1 ring-line-2"
+                            className="h-control-sm rounded-chip bg-paper-2 px-1.5 text-micro text-ink-1 ring-1 ring-line-2"
                           >
                             <option value="Active">Active</option>
                             <option value="Prospect">Prospect</option>

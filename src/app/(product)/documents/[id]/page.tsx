@@ -61,7 +61,7 @@ export default async function DocumentDetailPage({
             {
               label: 'Organization',
               value: orgId ? (
-                <Link href={`/organizations/${orgId}`} className="text-accent">
+                <Link href={`/organizations/${orgId}`} className="text-action">
                   {doc.orgName}
                 </Link>
               ) : (

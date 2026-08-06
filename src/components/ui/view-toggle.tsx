@@ -13,7 +13,7 @@ export function ViewToggle({
 }) {
   return (
     <div
-      className="inline-flex rounded-1 bg-paper-2 p-0.5 [box-shadow:inset_0_0_0_1px_var(--line-1)]"
+      className="inline-flex rounded-chip bg-paper-2 p-0.5 [box-shadow:inset_0_0_0_1px_var(--line-1)]"
       role="group"
       aria-label="View mode"
     >
@@ -34,9 +34,9 @@ export function ViewToggle({
             title={opt.label}
             onClick={() => onChange(opt.id)}
             className={cn(
-              'press flex h-control-sm items-center gap-1.5 rounded-1 px-2 text-micro font-medium',
+              'press flex h-control-sm items-center gap-1.5 rounded-chip px-2 text-micro font-medium',
               active
-                ? 'bg-paper-0 text-ink-1 shadow-1'
+                ? 'bg-paper-0 text-ink-1 ring-1 ring-inset ring-line-1'
                 : 'text-ink-3 hover-only:text-ink-1',
             )}
           >

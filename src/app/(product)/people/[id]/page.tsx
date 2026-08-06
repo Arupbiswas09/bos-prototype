@@ -55,7 +55,7 @@ export default async function PersonDetailPage({
             {
               label: 'Organization',
               value: (
-                <Link href={`/organizations/${person.orgId}`} className="text-accent">
+                <Link href={`/organizations/${person.orgId}`} className="text-action">
                   {person.orgName}
                 </Link>
               ),

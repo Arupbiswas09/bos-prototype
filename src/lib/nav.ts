@@ -103,7 +103,13 @@ export const NAV: NavSection[] = [
     key: 'records',
     label: 'Records',
     items: [
-      { key: 'organizations', label: 'Organizations', href: '/organizations', icon: Building2, phase: 'v1' },
+      {
+        key: 'organizations',
+        label: 'Organizations',
+        href: '/organizations',
+        icon: Building2,
+        phase: 'v1',
+      },
       { key: 'people', label: 'People', href: '/people', icon: UsersRound, phase: 'v1' },
       { key: 'documents', label: 'Documents', href: '/documents', icon: FileText, phase: 'v1' },
     ],

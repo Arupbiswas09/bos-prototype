@@ -31,7 +31,7 @@ export function ActivityTimeline({
 }) {
   if (events.length === 0) {
     return (
-      <p className="rounded-2 border border-dashed border-line-2 px-4 py-8 text-center text-label text-ink-3">
+      <p className="rounded-control border border-dashed border-line-2 px-4 py-8 text-center text-label text-ink-3">
         No activity yet — updates, uploads, and approvals will land here.
       </p>
     );
@@ -42,10 +42,7 @@ export function ActivityTimeline({
       {events.map((e, i) => (
         <li key={e.id} className="relative flex gap-3 pb-5 last:pb-0">
           {i < events.length - 1 ? (
-            <span
-              className="absolute left-[0.4375rem] top-3 bottom-0 w-px bg-line-1"
-              aria-hidden
-            />
+            <span className="absolute left-[0.4375rem] top-3 bottom-0 w-px bg-line-1" aria-hidden />
           ) : null}
           <span
             className={cn(

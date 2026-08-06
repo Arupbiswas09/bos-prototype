@@ -62,7 +62,7 @@ export default function AssetsPage() {
                 key={a.id}
                 className="flex items-center gap-4 border-b border-line-1 px-5 py-4 last:border-b-0"
               >
-                <span className="flex size-10 items-center justify-center rounded-2 bg-paper-2 text-ink-2">
+                <span className="flex size-10 items-center justify-center rounded-control bg-paper-2 text-ink-2">
                   <TypeIcon type={a.type} />
                 </span>
                 <div className="min-w-0 flex-1">

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Bell, Sparkles, X } from 'lucide-react';
@@ -74,7 +74,7 @@ export function NotificationsPanel() {
           <motion.div
             role="dialog"
             aria-label="Notifications"
-            className="relative z-10 mr-3 mt-1 w-full max-w-sm overflow-hidden rounded-3 border border-line-1 bg-paper-0 shadow-3 sm:mr-6"
+            className="relative z-10 mr-3 mt-1 w-full max-w-sm overflow-hidden rounded-surface border border-line-1 bg-paper-0 shadow-3 sm:mr-6"
             initial={reduce ? false : { opacity: 0, y: -6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4 }}
@@ -84,13 +84,13 @@ export function NotificationsPanel() {
               <div className="flex items-center gap-2">
                 <Bell className="size-4 text-ink-3" strokeWidth={1.75} />
                 <h2 className="text-label font-semi text-ink-1">Notifications</h2>
-                <span className="nums rounded-1 bg-brick-tint px-1.5 text-micro font-medium text-brick">
+                <span className="nums rounded-chip bg-brick-tint px-1.5 text-micro font-medium text-brick">
                   {NOTIFICATIONS.length}
                 </span>
               </div>
               <button
                 type="button"
-                className="press rounded-1 p-1 text-ink-3 hover-only:bg-paper-2"
+                className="press rounded-chip p-1 text-ink-3 hover-only:bg-paper-2"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
               >
@@ -117,7 +117,7 @@ export function NotificationsPanel() {
             <div className="border-t border-line-1 px-4 py-2 text-center">
               <button
                 type="button"
-                className="text-micro font-medium text-accent"
+                className="text-micro font-medium text-action"
                 onClick={() => setOpen(false)}
               >
                 Mark all read
@@ -198,7 +198,7 @@ export function AssistantDrawer() {
           >
             <header className="flex items-center justify-between border-b border-line-1 px-5 py-4">
               <div className="flex items-center gap-2">
-                <span className="flex size-8 items-center justify-center rounded-2 bg-accent-tint text-accent">
+                <span className="flex size-8 items-center justify-center rounded-control bg-paper-2 text-ink-3">
                   <Sparkles className="size-4" strokeWidth={1.75} />
                 </span>
                 <div>
@@ -208,7 +208,7 @@ export function AssistantDrawer() {
               </div>
               <button
                 type="button"
-                className="press rounded-1 p-1.5 text-ink-3 hover-only:bg-paper-2"
+                className="press rounded-chip p-1.5 text-ink-3 hover-only:bg-paper-2"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
               >
@@ -227,7 +227,7 @@ export function AssistantDrawer() {
                     type="button"
                     onClick={() => ask(c)}
                     className={cn(
-                      'press rounded-1 bg-paper-2 px-2.5 py-1.5 text-left text-micro font-medium text-ink-2',
+                      'press rounded-chip bg-paper-2 px-2.5 py-1.5 text-left text-micro font-medium text-ink-2',
                       'hover-only:bg-accent-tint hover-only:text-ink-1',
                     )}
                   >
@@ -236,7 +236,7 @@ export function AssistantDrawer() {
                 ))}
               </div>
               {reply ? (
-                <div className="mt-5 rounded-2 border border-line-1 bg-paper-2/50 p-4">
+                <div className="mt-5 rounded-control border border-line-1 bg-paper-2/50 p-4">
                   <p className="text-micro font-medium text-ink-3">Suggested answer</p>
                   <p className="mt-2 text-label text-ink-1">{reply}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -264,7 +264,7 @@ export function AssistantDrawer() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Ask Business OS…"
-                className="h-control-md w-full rounded-1 border border-line-2 bg-paper-0 px-3 text-label outline-none placeholder:text-ink-4 focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--accent-tint)]"
+                className="h-control-md w-full rounded-chip border border-line-2 bg-paper-0 px-3 text-label outline-none placeholder:text-ink-4 focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--accent-tint)]"
               />
             </form>
           </motion.aside>

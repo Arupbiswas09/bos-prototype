@@ -1,7 +1,21 @@
-# pnpm 11 settings live here, not in a "pnpm" key in package.json.
+# pnpm 11 settings live here, not in a "pnpm" key in package.json — and not in
+# .npmrc either, which pnpm 11 silently ignores for these.
+
+# eslint-config-next pulls its plugins (@next/eslint-plugin-next,
+# eslint-plugin-react-hooks, -react, -import, -jsx-a11y) as its OWN
+# dependencies. ESLint resolves plugins from the project root, and pnpm's
+# strict node_modules does not put them there, so `pnpm lint` died with
+# "couldn't find the plugin" before linting a single file.
+#
+# Hoisting the eslint tree is the upstream-recommended fix. Listing each
+# plugin as a direct devDependency would declare dependencies this project
+# never imports.
+publicHoistPattern:
+  - '*eslint*'
+
 # Every dependency wanting to run an install script needs an explicit verdict.
 allowBuilds:
-  esbuild: true             # vitest needs its native binary
-  sharp: true               # next/image resizing
+  esbuild: true # vitest needs its native binary
+  sharp: true # next/image resizing
   '@tailwindcss/oxide': true
-  unrs-resolver: true       # eslint module resolution
+  unrs-resolver: true # eslint module resolution

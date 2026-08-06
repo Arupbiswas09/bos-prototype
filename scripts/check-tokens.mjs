@@ -27,20 +27,34 @@ import { extname, join, relative } from 'node:path';
 const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const SRC = join(ROOT, 'src');
 
-/** Must match the `spacing` keys in tailwind.config.ts. */
+/**
+ * Must match the `spacing` keys in tailwind.config.ts.
+ *
+ * Keep this list in sync with the config. When it drifts the guard reports
+ * classes that do generate CSS — it was missing every half-step plus 9/11/14
+ * and cried wolf 193 times, which is worse than not running at all: a check
+ * that is always red is a check nobody reads.
+ */
 const SPACING = new Set([
   '0',
   'px',
+  '0.5',
   '1',
+  '1.5',
   '2',
+  '2.5',
   '3',
+  '3.5',
   '4',
   '5',
   '6',
   '7',
   '8',
+  '9',
   '10',
+  '11',
   '12',
+  '14',
   '16',
   '20',
 ]);
@@ -118,9 +132,39 @@ function check(file) {
 
   const lines = readFileSync(file, 'utf8').split('\n');
 
+  // A comment is allowed to mention anything; it is prose, not CSS. That has
+  // to include block comments, which is where the reason a value was changed
+  // usually gets written down — a guard that flags its own explanation
+  // pressures you to delete the explanation.
+  let inBlock = false;
+
   lines.forEach((line, i) => {
-    // A comment is allowed to mention anything; it is prose, not CSS.
-    const code = line.replace(/\/\/.*$/, '');
+    let code = '';
+    let rest = line;
+    while (rest.length > 0) {
+      if (inBlock) {
+        const end = rest.indexOf('*/');
+        if (end === -1) break;
+        rest = rest.slice(end + 2);
+        inBlock = false;
+        continue;
+      }
+      const start = rest.indexOf('/*');
+      const lineComment = rest.indexOf('//');
+      if (lineComment !== -1 && (start === -1 || lineComment < start)) {
+        code += rest.slice(0, lineComment);
+        rest = '';
+        break;
+      }
+      if (start === -1) {
+        code += rest;
+        break;
+      }
+      code += rest.slice(0, start);
+      rest = rest.slice(start + 2);
+      inBlock = true;
+    }
+
     const at = `${rel}:${i + 1}`;
 
     for (const m of code.matchAll(spacingRe)) {

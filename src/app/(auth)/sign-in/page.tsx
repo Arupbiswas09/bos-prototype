@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -69,7 +69,7 @@ export default function SignInPage() {
 
   return (
     <div className="canvas-glow flex min-h-dvh items-center justify-center bg-paper-1 px-6">
-      <div className="panel w-full max-w-panel p-8 shadow-2">
+      <div className="panel w-full max-w-panel p-8">
         <div className="mb-8 flex items-center gap-2.5">
           <BrandMark size="lg" />
           <span className="text-label font-semi text-ink-1">Business OS</span>
@@ -77,7 +77,7 @@ export default function SignInPage() {
 
         {mode === 'choose' ? (
           <>
-            <h1 className="text-display font-semi tracking-tight text-ink-1">
+            <h1 className="font-display text-display font-semi tracking-tight text-ink-1">
               Sign in
             </h1>
             <p className="mt-2 text-body text-ink-2">
@@ -93,7 +93,7 @@ export default function SignInPage() {
               <button
                 type="button"
                 onClick={() => setMode('portal-email')}
-                className="press flex h-control-md w-full items-center justify-center gap-2 rounded-2 border border-line-2 bg-paper-0 text-label font-medium text-ink-1 hover-only:bg-paper-2"
+                className="press flex h-control-md w-full items-center justify-center gap-2 rounded-control border border-line-2 bg-paper-0 text-label font-medium text-ink-1 hover-only:bg-paper-2"
               >
                 <Mail className="size-4" strokeWidth={1.75} aria-hidden />
                 Portal — email me a magic code
@@ -102,7 +102,7 @@ export default function SignInPage() {
 
             <p className="mt-6 text-micro text-ink-4">
               Preview:{' '}
-              <Link href="/portal" className="text-accent">
+              <Link href="/portal" className="text-action">
                 browse portals
               </Link>{' '}
               without signing in.
@@ -112,10 +112,8 @@ export default function SignInPage() {
 
         {mode === 'entra' ? (
           <div className="py-6 text-center">
-            <Loader2 className="mx-auto size-8 animate-spin text-accent" aria-hidden />
-            <h1 className="mt-4 text-title font-semi text-ink-1">
-              Redirecting to Entra…
-            </h1>
+            <Loader2 className="mx-auto size-8 animate-spin text-action" aria-hidden />
+            <h2 className="mt-4 text-title font-semi text-ink-1">Redirecting to Entra…</h2>
             <p className="mt-2 text-label text-ink-2">
               Microsoft identity for ATCON staff. Preview skips the real IdP handshake.
             </p>
@@ -126,7 +124,7 @@ export default function SignInPage() {
           <>
             <button
               type="button"
-              className="mb-4 text-micro font-medium text-ink-3 hover-only:text-accent"
+              className="mb-4 text-micro font-medium text-ink-3 hover-only:text-action"
               onClick={() => {
                 setMode('choose');
                 setError('');
@@ -134,7 +132,7 @@ export default function SignInPage() {
             >
               ← Back
             </button>
-            <h1 className="text-title font-semi text-ink-1">Portal access</h1>
+            <h2 className="text-title font-semi text-ink-1">Portal access</h2>
             <p className="mt-2 text-label text-ink-2">
               Choose your portal and email. We’ll send a one-time code.
             </p>
@@ -167,7 +165,7 @@ export default function SignInPage() {
           <>
             <button
               type="button"
-              className="mb-4 text-micro font-medium text-ink-3 hover-only:text-accent"
+              className="mb-4 text-micro font-medium text-ink-3 hover-only:text-action"
               onClick={() => {
                 setMode('portal-email');
                 setError('');
@@ -179,19 +177,14 @@ export default function SignInPage() {
               <Building2 className="size-3.5" aria-hidden />
               {PORTALS.find((p) => p.id === portal)?.label}
             </div>
-            <h1 className="text-title font-semi text-ink-1">Enter code</h1>
+            <h2 className="text-title font-semi text-ink-1">Enter code</h2>
             <p className="mt-2 text-label text-ink-2">
               Sent to <span className="font-medium text-ink-1">{email}</span> (preview: any 4+
               digits).
             </p>
             <div className="mt-6 space-y-4">
               <Field id="portal-code" label="One-time code">
-                <TextInput
-                  id="portal-code"
-                  value={code}
-                  onChange={setCode}
-                  placeholder="••••••"
-                />
+                <TextInput id="portal-code" value={code} onChange={setCode} placeholder="••••••" />
               </Field>
               {error ? <p className="text-micro text-brick">{error}</p> : null}
               <Button className="w-full" disabled={busy} onClick={verifyCode}>
@@ -201,12 +194,7 @@ export default function SignInPage() {
           </>
         ) : null}
 
-        <p
-          className={cn(
-            'mt-8 text-micro text-ink-4',
-            mode === 'entra' && 'text-center',
-          )}
-        >
+        <p className={cn('mt-8 text-micro text-ink-4', mode === 'entra' && 'text-center')}>
           Phase 0 Identity — Entra + magic-link ports wire here; this screen is the contract.
         </p>
       </div>

@@ -24,7 +24,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <Link
             href="/dashboard"
             onClick={onNavigate}
-            className="block truncate font-display text-title font-semi tracking-tight text-ink-1 press"
+            className="block truncate text-title font-semi tracking-tight text-ink-1 press"
           >
             Business OS
           </Link>
@@ -40,8 +40,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             ) : null}
             <ul className="flex flex-col gap-0.5">
               {section.items.map((item) => {
-                const active =
-                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                 const Icon = item.icon;
                 return (
                   <li key={item.key}>
@@ -50,7 +49,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                       onClick={onNavigate}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'press flex h-9 items-center gap-2.5 rounded-2 px-2.5 text-label transition-colors duration-1',
+                        'press flex h-9 items-center gap-2.5 rounded-control px-2.5 text-label transition-colors duration-1',
                         active
                           ? 'bg-action-tint font-medium text-action ring-1 ring-inset ring-action-line'
                           : 'text-ink-2 hover-only:bg-paper-0/70 hover-only:text-ink-1',
@@ -61,14 +60,26 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                         strokeWidth={1.75}
                         aria-hidden
                       />
-                      <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                      {/* "Later" was printed as a word on seven of fourteen
+                          items, which turned the rail into a column of repeated
+                          text competing with the labels. A dimmed label carries
+                          the same information at a glance; the word stays for
+                          screen readers, where repetition costs nothing. */}
+                      <span
+                        className={cn(
+                          'min-w-0 flex-1 truncate',
+                          item.phase === 'later' && !active && 'text-ink-4',
+                        )}
+                      >
+                        {item.label}
+                      </span>
                       {item.phase === 'later' ? (
-                        <span className="text-micro text-ink-4">Later</span>
+                        <span className="sr-only">(later release)</span>
                       ) : null}
                       {item.badge ? (
                         <span
                           className={cn(
-                            'nums rounded-1 px-1.5 text-micro font-medium',
+                            'nums rounded-chip px-1.5 text-micro font-medium',
                             active ? 'bg-action text-ink-inverse' : 'bg-paper-0 text-ink-3',
                           )}
                         >
@@ -88,7 +99,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <RoleSwitcher compact />
         <button
           type="button"
-          className="press flex w-full items-center justify-between rounded-2 px-2.5 py-2 text-micro text-ink-3 hover-only:bg-paper-0 hover-only:text-ink-1"
+          className="press flex w-full items-center justify-between rounded-control px-2.5 py-2 text-micro text-ink-3 hover-only:bg-paper-0 hover-only:text-ink-1"
           onClick={() => document.dispatchEvent(new CustomEvent('bos:open-palette'))}
         >
           <span>Command</span>
