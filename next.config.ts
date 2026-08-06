@@ -11,8 +11,20 @@ const config: NextConfig = {
   // The Dockerfile sets NEXT_OUTPUT=standalone.
   output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   poweredByHeader: false,
+  // Next's floating dev badge sits bottom-left, exactly on top of the role
+  // switcher at the foot of the rail, so it hides the control and every
+  // screenshot taken of it. Development only; it has no effect on a build.
+  devIndicators: false,
   eslint: { ignoreDuringBuilds: false },
   typescript: { ignoreBuildErrors: false },
+  // Desktop/OneDrive paths often lock `.next/cache` (EPERM / false ENOSPC).
+  // Memory cache in dev avoids contested filesystem webpack packs.
+  webpack: (webpackConfig, { dev }) => {
+    if (dev) {
+      webpackConfig.cache = { type: 'memory' };
+    }
+    return webpackConfig;
+  },
   async headers() {
     return [
       {

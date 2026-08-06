@@ -1,125 +1,164 @@
-/* Business OS design tokens.
-   The only place colour, space, radius, shadow, type and motion are defined.
-   A raw value in a component is a defect. */
+/* ============================================================================
+   Business OS — North Sea Ops
+   ----------------------------------------------------------------------------
+   ATCON consulting delivery work OS.
+   Cool paper · navy ink · teal action (never pure black CTAs).
+   Display serif on page titles only. Colour earns its keep on decisions,
+   active nav, and status — not decoration.
+   ========================================================================= */
 
 :root {
-  /* Neutrals. Warm grey, not blue grey. Restful under long use. */
-  --c-bg:            #FCFCFB;
-  --c-surface:       #FFFFFF;
-  --c-surface-sunk:  #F6F6F4;
-  --c-border:        #E4E4E0;
-  --c-border-strong: #CFCFC9;
+  color-scheme: light;
 
-  /* Text. Near black rather than black, easier over a working day. */
-  --c-text:          #16181A;
-  --c-text-2:        #4A4E52;
-  --c-text-3:        #767B80;
-  --c-text-disabled: #A8ACB0;
+  /* Cool blue-gray paper — not zinc flat */
+  --paper-0: #ffffff;
+  --paper-1: #f1f4f6;
+  --paper-2: #e8eef2;
+  --paper-3: #d5dee5;
+  --paper-veil: rgba(241, 244, 246, 0.92);
+  --paper-scrim: rgba(15, 23, 42, 0.42);
 
-  /* One accent. Used once per view, for the primary action. */
-  --c-accent:        #0065ED;
-  --c-accent-hover:  #0052C2;
-  --c-accent-sunk:   #EAF1FE;
-  --c-focus:         #0065ED;
+  --line-1: #d5dee5;
+  --line-2: #b8c5d0;
+  --line-3: #7a8d9c;
 
-  /* States. Muted on purpose. Nothing shouts. */
-  --c-success:       #1F8A54;
-  --c-success-sunk:  #EAF6EE;
-  --c-warning:       #B4690E;
-  --c-warning-sunk:  #FFF8EA;
-  --c-danger:        #B42318;
-  --c-danger-sunk:   #FDECEA;
-  --c-info-sunk:     #EFF4F9;
+  /* Navy ink — readable, not pure black */
+  --ink-1: #0f172a;
+  --ink-2: #334155;
+  --ink-3: #64748b;
+  --ink-4: #94a3b8;
+  --ink-inverse: #ffffff;
 
-  /* Type. System stack first so it feels native on every machine. */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  /* Teal brand action — primary CTAs */
+  --action: #0f766e;
+  --action-hover: #0d9488;
+  --action-tint: #ccfbf1;
+  --action-line: rgba(15, 118, 110, 0.28);
 
-  --t-display:  1.75rem;  /* 28px, page title, once per screen */
-  --t-title:    1.25rem;  /* 20px, section */
-  --t-body-lg:  1.0625rem;/* 17px, reading text */
-  --t-body:     0.9375rem;/* 15px, default. Never smaller for content */
-  --t-small:    0.8125rem;/* 13px, metadata only */
+  /* Cyan link / focus */
+  --accent: #0e7490;
+  --accent-hover: #155e75;
+  --accent-tint: #ecfeff;
+  --accent-line: rgba(14, 116, 144, 0.28);
+  --accent-glow: rgba(14, 116, 144, 0.1);
 
-  --w-regular: 400;
-  --w-medium:  500;
-  --w-semi:    600;
+  /* Distinct sea for charts / secondary */
+  --sea: #0369a1;
+  --sea-hover: #075985;
+  --sea-tint: #e0f2fe;
+  --sea-line: rgba(3, 105, 161, 0.25);
 
+  --moss: #15803d;
+  --moss-tint: #dcfce7;
+  --moss-line: rgba(21, 128, 61, 0.25);
+
+  --copper: #b45309;
+  --copper-hover: #92400e;
+  --copper-tint: #ffedd5;
+  --copper-line: rgba(180, 83, 9, 0.28);
+
+  --clay: #c2410c;
+  --clay-tint: #ffedd5;
+  --clay-line: rgba(194, 65, 12, 0.25);
+
+  --brick: #be123c;
+  --brick-tint: #ffe4e6;
+  --brick-line: rgba(190, 18, 60, 0.25);
+
+  --slate: #64748b;
+  --slate-tint: #f1f5f9;
+  --slate-line: #e2e8f0;
+
+  --viz-1: #0f766e;
+  --viz-2: #0369a1;
+  --viz-3: #b45309;
+  --viz-4: #be123c;
+  --viz-muted: #e8eef2;
+  --viz-grid: rgba(15, 23, 42, 0.06);
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-7: 1.75rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-20: 5rem;
+
+  --rail-w: 15rem;
+  --topbar-h: 3.25rem;
+  --row-h: 2.5rem;
+  --panel-w: 22rem;
+  --control-sm: 1.875rem;
+  --control-md: 2.25rem;
+  --control-lg: 2.5rem;
+  --touch-min: 2.75rem;
+  --content-max: 74rem;
+  --chart-h: 8.5rem;
+  --blur-veil: 10px;
+
+  --r-1: 0.25rem;
+  --r-2: 0.5rem;
+  --r-3: 0.625rem;
+  --r-4: 0.875rem;
+  --r-full: 9999px;
+
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-2: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --shadow-3: 0 16px 40px rgba(15, 23, 42, 0.12);
+
+  --font-sans: var(--font-ui), -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+  --font-display: var(--font-display-face), Georgia, 'Times New Roman', serif;
+
+  --text-hero: 2.25rem;
+  --text-display: 1.75rem;
+  --text-title: 1.1875rem;
+  --text-lead: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-label: 0.8125rem;
+  --text-micro: 0.75rem;
+
+  --lh-hero: 1.15;
+  --lh-display: 1.2;
+  --lh-title: 1.3;
+  --lh-body: 1.5;
   --lh-tight: 1.25;
-  --lh-body:  1.55;
 
-  --ls-display: -0.02em;  /* large type tightens */
-  --ls-body:     0;
+  --ls-hero: -0.03em;
+  --ls-display: -0.022em;
+  --ls-title: -0.015em;
+  --ls-lead: -0.01em;
+  --ls-body: 0;
+  --ls-label: 0.01em;
+  --ls-micro: 0.02em;
 
-  /* Space. 4px grid, no exceptions. */
-  --s-1:  0.25rem;  /* 4  */
-  --s-2:  0.5rem;   /* 8  */
-  --s-3:  0.75rem;  /* 12 */
-  --s-4:  1rem;     /* 16 */
-  --s-5:  1.25rem;  /* 20 */
-  --s-6:  1.5rem;   /* 24 */
-  --s-8:  2rem;     /* 32 */
-  --s-10: 2.5rem;   /* 40 */
-  --s-12: 3rem;     /* 48 */
-  --s-16: 4rem;     /* 64 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semi: 600;
 
-  /* Radius. Soft, not round. */
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 12px;
-  --r-xl: 16px;
-  --r-full: 999px;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Elevation. One shadow for floating things. Never stack two. */
-  --e-none: none;
-  --e-1: 0 1px 2px rgba(22, 24, 26, 0.04);
-  --e-2: 0 4px 16px rgba(22, 24, 26, 0.08);
-  --e-3: 0 12px 32px rgba(22, 24, 26, 0.10);
-
-  /* Motion. Explains, never entertains. */
-  --m-fast:  150ms;
-  --m-base:  200ms;
-  --m-slow:  250ms;
-  --m-ease:  cubic-bezier(0.32, 0.72, 0, 1);  /* calm ease out */
-
-  /* Layout */
-  --nav-w: 240px;
-  --content-max: 1280px;
-  --row-h: 48px;
-  --control-h: 40px;
-  --touch-min: 44px;
+  --dur-press: 80ms;
+  --dur-1: 150ms;
+  --dur-2: 220ms;
+  --dur-3: 280ms;
+  --dur-exit: 150ms;
 }
 
-/* Dark mode keeps the same restraint. Not pure black, so shadows still read. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --c-bg:            #131416;
-    --c-surface:       #1A1C1E;
-    --c-surface-sunk:  #212325;
-    --c-border:        #2C2F32;
-    --c-border-strong: #3D4145;
-    --c-text:          #F2F2F0;
-    --c-text-2:        #B8BCC0;
-    --c-text-3:        #8A8F94;
-    --c-text-disabled: #5C6165;
-    --c-accent:        #4D93F5;
-    --c-accent-hover:  #6FA8F7;
-    --c-accent-sunk:   #16243A;
-  }
-}
-
-/* Motion is a courtesy, not a requirement. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Focus is always visible. Never remove this. */
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--c-focus);
-  outline-offset: 2px;
-  border-radius: var(--r-sm);
 }

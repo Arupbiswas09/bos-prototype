@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+
+import { fontVariables } from '@/lib/fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -8,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB">
-      <body className="bg-bg text-text font-sans antialiased">{children}</body>
+    <html lang="en-GB" className={fontVariables} style={{ colorScheme: 'light' }}>
+      <body>{children}</body>
     </html>
   );
 }
